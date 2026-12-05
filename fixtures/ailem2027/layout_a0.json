@@ -1,0 +1,147 @@
+{
+  "schema": "sourcebound/layout/1",
+  "format": "A0",
+  "artifact": "AILEM2027_Poster_XinJian_A0.pdf",
+  "page": {
+    "format": "A0",
+    "width_mm": 841.0,
+    "height_mm": 1188.9,
+    "pages": 1
+  },
+  "fonts": [
+    {
+      "role": "title",
+      "pt": 99.8,
+      "note": "measured: top three title lines (118 chars)"
+    },
+    {
+      "role": "section",
+      "pt": 47.9,
+      "note": "measured: In[n] section headings"
+    },
+    {
+      "role": "body",
+      "pt": 27.9,
+      "note": "measured: paragraph text"
+    },
+    {
+      "role": "caption",
+      "pt": 21.9,
+      "note": "measured: figure captions and footer"
+    }
+  ],
+  "colours": {
+    "text": "#1A1A1A",
+    "background": "#FFFFFF",
+    "accent": "#D97706",
+    "heading": "#1B3A6B"
+  },
+  "line_height": 1.25,
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "bar-chart",
+      "status": "schematic"
+    },
+    {
+      "id": "fig2",
+      "kind": "spectrum",
+      "status": "schematic"
+    },
+    {
+      "id": "fig3",
+      "kind": "audit-chain",
+      "status": "schematic"
+    },
+    {
+      "id": "fig4",
+      "kind": "timeline",
+      "status": "schematic"
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "kind": "comparison"
+    }
+  ],
+  "decor": {
+    "decorative_illustrations": 0,
+    "ai_abstract_graphics": 0,
+    "gradients": 1,
+    "shadows": 0,
+    "emoji": 0,
+    "animations": 0,
+    "icons": 0
+  },
+  "whitespace_ratio": 0.859,
+  "provenance": "page, font-size histogram, colour usage and whitespace measured from the delivered PDF with `sourcebound measure` on 2026-12-05; the four font roles are a declared reading of that histogram, not an automatic classification; figures and decor are declared by hand.",
+  "colours_by_usage": [
+    {
+      "colour": "#1A1A1A",
+      "share": 0.492
+    },
+    {
+      "colour": "#4A4A4A",
+      "share": 0.294
+    },
+    {
+      "colour": "#1B3A6B",
+      "share": 0.145
+    },
+    {
+      "colour": "#D97706",
+      "share": 0.036
+    },
+    {
+      "colour": "#FFFFFF",
+      "share": 0.033
+    }
+  ],
+  "font_sizes_pt": [
+    {
+      "pt": 119.7,
+      "chars": 2
+    },
+    {
+      "pt": 99.8,
+      "chars": 118
+    },
+    {
+      "pt": 47.9,
+      "chars": 158
+    },
+    {
+      "pt": 39.9,
+      "chars": 50
+    },
+    {
+      "pt": 33.9,
+      "chars": 7
+    },
+    {
+      "pt": 29.9,
+      "chars": 133
+    },
+    {
+      "pt": 27.9,
+      "chars": 887
+    },
+    {
+      "pt": 25.9,
+      "chars": 521
+    },
+    {
+      "pt": 23.9,
+      "chars": 917
+    },
+    {
+      "pt": 21.9,
+      "chars": 1386
+    },
+    {
+      "pt": 19.9,
+      "chars": 184
+    }
+  ]
+}

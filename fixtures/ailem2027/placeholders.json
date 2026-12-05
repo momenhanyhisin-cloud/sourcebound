@@ -1,0 +1,49 @@
+{
+  "schema": "sourcebound/placeholders/1",
+  "artifact": "AILEM2027_Poster_XinJian_A0.pdf",
+  "placeholders": [
+    {
+      "id": "ph-abstract",
+      "marker": "to be confirmed",
+      "owner_question": "The abstract PDF itself, so poster facts can be checked sentence by sentence.",
+      "blocking": true,
+      "resolved": false,
+      "in_artifact": false
+    },
+    {
+      "id": "ph-qr-1",
+      "marker": "QR placeholder",
+      "owner_question": "Real link for QR 1 (notebook templates).",
+      "blocking": true,
+      "resolved": false
+    },
+    {
+      "id": "ph-qr-2",
+      "marker": "QR placeholder",
+      "owner_question": "Real link for QR 2 (90-minute lesson plan).",
+      "blocking": true,
+      "resolved": false
+    },
+    {
+      "id": "ph-qr-3",
+      "marker": "QR placeholder",
+      "owner_question": "Real link for QR 3 (abstract + contact).",
+      "blocking": true,
+      "resolved": false
+    },
+    {
+      "id": "ph-poster-no",
+      "marker": "____",
+      "owner_question": "Poster number, which the organisers assign after acceptance.",
+      "blocking": false,
+      "resolved": false
+    },
+    {
+      "id": "ph-screenshots",
+      "marker": "replace with your own",
+      "owner_question": "Real Wolfram notebook screenshots at 300 dpi or more, to replace Fig. 1 and Fig. 3.",
+      "blocking": true,
+      "resolved": false
+    }
+  ]
+}
