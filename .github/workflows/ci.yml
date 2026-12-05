@@ -23,6 +23,8 @@ jobs:
         run: python -m unittest discover -s tests -t tests
         env:
           PYTHONPATH: src
+      - name: Data integrity (sha256)
+        run: sha256sum -c SHA256SUMS
 
   fidelity:
     # The repository's own gate: the approved artwork must lint clean, the two

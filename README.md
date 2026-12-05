@@ -1,5 +1,7 @@
 # sourcebound
 
+[![ci](https://github.com/momenhanyhisin-cloud/sourcebound/actions/workflows/ci.yml/badge.svg)](https://github.com/momenhanyhisin-cloud/sourcebound/actions/workflows/ci.yml)
+
 Compile a set of source materials into a deliverable, and stop the deliverable from drifting away from those materials.
 
 Most provenance tooling asks one question: *is there a citation, and does it support the sentence?* sourcebound asks a second question that those tools do not model: **is any sentence saying something this project is forbidden to say?** The forbidden list is data, not a style guide — it is a rule pack the linter executes, and a violation fails the build.
