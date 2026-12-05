@@ -1,0 +1,4 @@
+Dual-layout check: token multisets are identical.
+
+../ailem2027/AILEM2027_Poster_XinJian_A0.pdf: {'pages': 1, 'sizes': [{'width_mm': 841.0, 'height_mm': 1188.9}]}
+../ailem2027/AILEM2027_Poster_XinJian_16x9.pdf: {'pages': 1, 'sizes': [{'width_mm': 559.8, 'height_mm': 315.0}]}
