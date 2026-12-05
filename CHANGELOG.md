@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.2.0 — 2026-12-05
+
+- `init --baseline` now accepts a PDF: the baseline is read through the column-aware reading-order extractor, so the approved artwork itself can be the ledger's baseline. Spans of PDF-backed claims are offsets into the extracted, normalised text (`tests/test_pdf_init.py`, skipped without pymupdf).
+- Fixed a real defect exposed by the new tests: in a single-column PDF all text blocks share the same centre x, and the column-clustering sort compared block dicts and raised `TypeError`. Sorting now keys on the centre only; ties keep page order (stable sort).
+- A corrupt or unreadable PDF now produces exit code 2 with a clear message instead of an unhandled pymupdf exception.
+- Added `rules/starter.json`, a minimal project-neutral pack, and `fixtures/starter/`, a clearly-labelled **synthetic** worked example, with 8 tests proving the tool is not hard-wired to the AILEM poster.
+- `--version` reads the package version instead of a hardcoded string.
+- Verified `pip install .` in a clean virtualenv: the `sourcebound` console script and `python -m sourcebound` both work.
+- Test count: 68 → 80, green on Python 3.10 and 3.12.
+
+## 0.1.0 — 2026-12-05
+
+- Initial release: claim ledger, drift linter (R01–R19 rule identifiers, 21 executable + 2 manual), placeholder contract with release gate, dual-layout token consistency, PDF measurement, provenance receipt, CLI with documented exit codes 0/1/2.
+- AILEM 2027 rule pack transcribed from the author's handover memo; real fixtures (both poster layouts, memo, measured layout specs, placeholder registry).
+- 68 tests; CI runs the test matrix (3.10/3.12) plus a fidelity job that requires the approved artwork to lint clean and the release to stay blocked while gaps are open.

@@ -4,7 +4,7 @@ description: Check a document, poster or slide deck against its source materials
 license: MIT
 compatibility: Requires Python 3.10+. PDF reading and measuring need pymupdf.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   repository: https://github.com/momenhanyhisin-cloud/sourcebound
 ---
 
