@@ -95,7 +95,7 @@ def render_markdown(report: Report, *, title: str = "Fidelity lint report") -> s
     d = report.as_dict()
     lines = [f"# {title}", ""]
     status = "PASS" if d["passed"] else "FAIL"
-    lines.append(f"**Result: {status}**  --  {d['summary']['errors']} error(s), "
+    lines.append(f"**Result: {status}** — {d['summary']['errors']} error(s), "
                  f"{d['summary']['warnings']} warning(s), {d['summary']['rules_run']} rule(s) executed.")
     lines.append("")
     if d["findings"]:
@@ -110,5 +110,5 @@ def render_markdown(report: Report, *, title: str = "Fidelity lint report") -> s
     if report.rules_manual:
         lines += ["", "## Not machine-checked", ""]
         for rule_id, note in report.rules_manual.items():
-            lines.append(f"- **{rule_id}** -- {note}")
+            lines.append(f"- **{rule_id}** — {note}")
     return "\n".join(lines) + "\n"
