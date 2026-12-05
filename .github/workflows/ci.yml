@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t tests
+        env:
+          PYTHONPATH: src
+
+  fidelity:
+    # The repository's own gate: the approved artwork must lint clean, the two
+    # layouts must carry the same words, and the release must still be blocked
+    # by the open placeholders. If any of these change, the build fails.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pymupdf
+      - name: Build the claim ledger
+        run: |
+          python -m sourcebound init \
+            --baseline fixtures/ailem2027/a0_reading.txt \
+            --source fixtures/ailem2027/handover_memo.txt \
+            --out /tmp/ledger.json
+        env:
+          PYTHONPATH: src
+      - name: Lint the approved artwork (A0)
+        run: |
+          python -m sourcebound lint \
+            --text fixtures/ailem2027/a0_reading.txt \
+            --ledger /tmp/ledger.json \
+            --rules rules/ailem2027.json \
+            --layout fixtures/ailem2027/layout_a0.json \
+            --placeholders fixtures/ailem2027/placeholders.json \
+            --md lint_a0.md
+        env:
+          PYTHONPATH: src
+      - name: Lint the approved artwork (16:9)
+        run: |
+          python -m sourcebound lint \
+            --text fixtures/ailem2027/16x9_reading.txt \
+            --ledger /tmp/ledger.json \
+            --rules rules/ailem2027.json \
+            --layout fixtures/ailem2027/layout_16x9.json \
+            --placeholders fixtures/ailem2027/placeholders.json \
+            --md lint_16x9.md
+        env:
+          PYTHONPATH: src
+      - name: Dual-layout token identity
+        run: |
+          python -m sourcebound verify \
+            --left fixtures/ailem2027/a0_reading.txt \
+            --right fixtures/ailem2027/16x9_reading.txt
+        env:
+          PYTHONPATH: src
+      - name: Release must stay blocked while gaps are open
+        run: |
+          if python -m sourcebound release \
+              --text fixtures/ailem2027/16x9_reading.txt \
+              --ledger /tmp/ledger.json \
+              --rules rules/ailem2027.json \
+              --layout fixtures/ailem2027/layout_16x9.json \
+              --placeholders fixtures/ailem2027/placeholders.json > /dev/null; then
+            echo "::error::release passed while placeholders are still open"
+            exit 1
+          else
+            echo "release correctly refused"
+          fi
+        env:
+          PYTHONPATH: src
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lint-reports
+          path: "*.md"
