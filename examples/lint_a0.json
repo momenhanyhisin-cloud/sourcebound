@@ -1,0 +1,59 @@
+{
+  "schema": "sourcebound/lint/1",
+  "rule_pack": "ailem2027/poster",
+  "passed": true,
+  "summary": {
+    "errors": 0,
+    "warnings": 2,
+    "findings": 2,
+    "rules_run": 21,
+    "rules_manual": 2
+  },
+  "findings": [
+    {
+      "rule": "R01w",
+      "group": "content",
+      "severity": "warn",
+      "message": "66 of 77 verified claim(s) were located in the baseline only, not in the constraint source (e.g. clm_0001, clm_0002, clm_0003, clm_0005, clm_0006) [severity set to warn by the rule pack]",
+      "location": "fixtures/ailem2027/a0_reading.txt",
+      "excerpt": "",
+      "suggestion": "confirm each against the primary source before submission; the full list is in the receipt"
+    },
+    {
+      "rule": "R12",
+      "group": "layout",
+      "severity": "warn",
+      "message": "measured colour #4A4A4A carries 29.4% of the text but is outside the declared palette [severity set to warn by the rule pack]",
+      "location": "fixtures/ailem2027/a0_reading.txt",
+      "excerpt": "",
+      "suggestion": "replace it with a palette colour, or amend the rule pack on purpose"
+    }
+  ],
+  "rules_run": [
+    "R01",
+    "R01w",
+    "R02",
+    "R02b",
+    "R03",
+    "R04",
+    "R05",
+    "R05b",
+    "R05c",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R18",
+    "R19"
+  ],
+  "rules_manual": {
+    "R16": "deliver a 3-line outline first, then the full output without stopping for confirmation",
+    "R17": "end with a self-check block of at most 8 lines"
+  }
+}
