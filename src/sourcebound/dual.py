@@ -47,7 +47,11 @@ def extract_pdf_reading_order(path: str | Path) -> str:
         import pymupdf  # type: ignore
     except ImportError as exc:  # pragma: no cover - optional dependency
         raise InputError("reading-order extraction needs pymupdf") from exc
-    with pymupdf.open(p) as doc:
+    try:
+        doc = pymupdf.open(p)
+    except Exception as exc:  # pymupdf raises several unrelated error types
+        raise InputError(f"{p}: not a readable PDF ({type(exc).__name__})") from exc
+    with doc:
         chunks: list[str] = []
         for page in doc:
             width = page.rect.width
@@ -61,7 +65,13 @@ def extract_pdf_reading_order(path: str | Path) -> str:
                 chunks.append(_block_text(b))
             # Cluster body blocks into columns by centre x, then read each
             # column from top to bottom.
-            centres = sorted(((b["bbox"][0] + b["bbox"][2]) / 2, b) for b in body)
+            # Sort by centre x only: in a single-column document every block
+            # shares the same centre, and comparing the dicts themselves would
+            # raise TypeError. Python's sort is stable, so ties keep page order.
+            centres = sorted(
+                (((b["bbox"][0] + b["bbox"][2]) / 2, b) for b in body),
+                key=lambda cb: cb[0],
+            )
             bands: list[list] = []
             for centre, block in centres:
                 if bands and centre - bands[-1][-1][0] <= 0.04 * width:
