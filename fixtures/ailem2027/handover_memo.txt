@@ -1,0 +1,142 @@
+AI 迁移交接备忘录
+生成时间: 2026-12-04 23:13 (GMT+8)
+来源会话: WorkBuddy 论小舟(论文写作导师)专家会话, 用户"宝宝"
+迁移目标: 将本次对话全部记忆、约束、事实、产物移交给另一个 AI 继续服务
+
+========================================
+1. 用户规则与偏好 (硬性, 优先级最高)
+========================================
+
+称呼: 用户要求称 TA 为"宝宝"; 助手自称"海村" (记录于用户档案 USER.md)。
+语言: 默认简体中文回答; 海报等学术交付物正文一律英文。
+
+海报内容红线 (违反即返工, 逐条核对):
+1.1 所有事实、数据、结论只能来自用户摘要原文; 摘要没有的信息一律不出现, 需要占位写 "to be confirmed", 不推测、不美化、不补实验细节。
+1.2 摘要无样本量/时长/统计检验, 初步试用只能表述为 preliminary qualitative observations from the author's own study group, 并加限定句: not a controlled study - no inferential statistics reported。
+1.3 禁用词: significant / improved by X% / proved / demonstrated that 等因果或量化表述。
+1.4 全文只用 commercial LLMs / chatbots, 禁止出现 ChatGPT 等摘要未出现的品牌名。
+1.5 海报不得新增任何文献条目/年份/作者名; 理论锚点仅允许两个: Columbia-school sociolinguistics 与 Oxford-United Nations online course on AI, Law and Justice, 并注明 full references available in the extended paper。
+1.6 Wolfram 代码片段只能作界面示意, 必须标注 illustrative snippet - full notebook shared as downloadable template。
+1.7 术语全文统一不得换词: register markers / code-switching indices / lexical density / audit trail。
+1.8 无任何自夸或评奖表述 (禁 award-winning, novel first 等)。
+
+设计规范 (硬性):
+1.9 两版: A0 竖版 841x1189mm 单页 PDF + 16:9 横版, 内容完全一致仅重排; 收到官方 guidelines 后以官方为准重排, 不改内容。
+1.10 字号下限: 标题 >=100pt, 板块标题 >=48pt, 正文 >=28pt, 图注 >=22pt; 自检标准 1.5 米外可读。
+1.11 白底深字, 正文对比度 >=7:1, 整体 >=4.5:1; 避免红绿同用; 行距 1.2-1.3; 段落不超过 3 行。
+1.12 三色制: 深蓝主色 #1B3A6B + 近黑文字 #1A1A1A + 琥珀强调 #D97706; 不用官方 logo (用户未提供授权文件)。
+1.13 禁用: 装饰性插画、AI 生成抽象图形、渐变堆砌 (唯一例外: 透明度光谱条单处渐变)、表情符号、阴影立体字、超过 5 处图标、任何动效。
+1.14 全海报图片不超过 5 张; 每张图有编号/标题/图例/单位; 留白 >=25%; 正文 <=450 英文词, 单板块 <=90 词。
+1.15 三个二维码必须用明确标注的占位框 (QR placeholder), 不得凭空生成链接, 真实链接由用户后续提供。
+
+输出方式偏好:
+1.16 交付前先给 3 行方案概要 (三栏分配 + 3 个视觉锚点), 然后一次性输出全部交付物, 中途不停下确认。
+1.17 最后附不超过 6 行自检 (词数/摘要支撑/preliminary 标注/字号对比度/二维码占位/资助声明)。
+1.18 文件命名: AILEM2027_Poster_XinJian_A0.pdf / AILEM2027_Poster_XinJian_16x9.pdf。
+
+表达风格: 用户重视任务被完整推进, 中断后会要求"继续完成"; 回答要结论前置、逐项落实、不绕弯。
+
+诚信立场 (已与用户达成一致):
+1.19 不做降重、不提供任何规避查重/AIGC 检测的方法; 海报文字为原创撰写而非改写他人文本; poster 环节通常不做文本查重, 真正受检的是 extended paper; 建议用户投稿前自查 extended paper、规范引用两个理论锚点、保留过程证据 (notebook 源文件、草稿、投稿记录)、按会议要求披露 AI 使用 (事实与结论为本人研究, AI 仅承担排版与文字组织)。
+
+========================================
+2. 用户背景与长期目标
+========================================
+
+2.1 作者: Xin Jian, 郑州大学体育学院 (Zhengzhou University - School of Physical Education, Department of Sports Tourism and Foreign Languages), 联系邮箱 momen.hany.hisin@gmail.com。署名照此原样, 不简化不改写。
+2.2 论文标题 (逐字): Transparent AI in the LSP Classroom: A Student-Designed Wolfram Notebook Framework for Critical Sociolinguistic Analysis。
+2.3 投稿: AILEM 2027 poster presentation, 参会方式 online。
+2.4 长期目标: 论文被国际会议接纳并获青睐; 用户强调"为国争光", 对质量极重视, 允许不限 token 投入。
+2.5 用户学术背景素材 (来自手稿截图): Columbia-school sociolinguistics 理论传统; Oxford-United Nations online course on AI, Law and Justice; 有计算语言学/NLP 读研意向; 课程使用 Wolfram Notebook。
+
+========================================
+3. 本会话核心知识库 (已确认事实)
+========================================
+
+会议信息 (来自用户提供的 flyer 截图):
+3.1 会议全称: AILEM 2027 - Teaching the Future: Artificial Intelligence Meets Language for Specific Purposes, Erasmus+ KA220-HED 项目收官国际会议。
+3.2 时间地点: 13-14 May 2027, Osijek, Croatia; 主办 University of Osijek - FERIT。
+3.3 关键日期: 摘要提交截止 2027-01-15; 录用通知 2027-02-01; 口头报告全文提交 2027-04-20。
+3.4 参会免费 (onsite/online); 会议联系 ailem.conference@ferit.hr。
+3.5 资助: Project ID KA220-HED-D6888EC3 / Funded by the European Union。
+3.6 EU 免责声明原文 (已写入海报底部): Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the granting authority. Neither the European Union nor the granting authority can be held responsible for them. (用户要求交付前对照 Erasmus+ 最新模板再核一次, 不要自行改写。)
+3.7 会议设有 AILEM Prize for Best Innovative Use of AI for LSP; 用户红线禁止海报出现任何评奖相关表述, 该信息仅作背景知识。
+
+框架内容 (来自摘要草稿与手稿, 已固化为海报文案):
+3.8 3 秒钩子句: Making the black box visible in the LSP classroom.
+3.9 三个研究缺口: 01 模型对语言数据的处理不可审计 (cannot be audited); 02 社会语义被过度简化/误归因/留下隐性偏见 (over-simplified, mis-attributed, or left silently biased); 03 缺少透明、可复现的课堂工具 (transparent, reproducible classroom tools remain scarce)。
+3.10 三模块: Module 1 特征提取 (lexical density / register markers / code-switching indices, 学生无编程基础可运行); Module 2 LLM vs 人工标注对比 (维度: Over-simplification / Social meaning / Unstated bias; 落点: The learner, not the model, decides what counts as evidence); Module 3 audit trail (Input 记录语料与参数 / Code 代码与输出并列 / Note 学习者批注 / Share 导出复用; 落点: An audit trail commercial chatbots do not provide)。
+3.11 Pilot 定性对照 (两组): Notebook users - more nuanced reflection on register variation; Chatbot-only peers - conclusions less bound to social context。证据边界句: Evidence boundary: preliminary, self-reported notes from the author's own study group. Not a controlled study - no inferential statistics reported。
+3.12 90 分钟课堂方案: 0-15 教师演示 M1; 15-40 分组跑 M2 对比; 40-65 讨论模型偏见; 65-90 分享 notebook 并写反思; 适配 undergraduate sociolinguistics or ESP courses。全海报唯一大数字: 90 MINUTES。
+3.13 结论句: Transparent notebook-based computation teaches both linguistic content and responsible AI use - no specialised software needed.
+3.14 关键词: LSP pedagogy / computational thinking / Wolfram Notebook / LLM transparency / sociolinguistic annotation / AI ethics。
+3.15 三枚 track 标签 (取自会议征稿主题原文): Responsible AI use in language education / AI literacy & teacher professional development / Large language models in language teaching。
+3.16 Wolfram 示意代码 (仅示意): counts = WordFrequency[sociolinguisticText]; BarChart[counts, ChartLabels -> Automatic]; StringCount[corpusText, registerMarker]。
+
+========================================
+4. 已做出的决策与被排除/否决的方案
+========================================
+
+4.1 源文件格式: 选 HTML 单文件 (brief 允许 HTML 或 PPTX), 理由: 文字图表可改、可直接用浏览器无头导出精确尺寸 PDF。PPTX 方案被排除。
+4.2 标题字号与行数冲突: 标题 120 字符在 100pt 下需 3 行, 压到两行需降至约 75pt; 决策为保字号红线 (>=100pt)、行数让步为 3 行, 已在自检中向用户声明。
+4.3 不使用 Erasmus+/EU 官方 logo (无授权文件), 以文字标识替代; 若用户提供授权文件可再加。
+4.4 16:9 初版排版溢出到 2 页: 修复方式为整体下调字号与图表高度重写 (h1 54->40pt, 正文 16->12.5pt, 图表 48->30mm, 间距压缩); 内容一字未改。A0 版一次通过。
+4.5 PDF 导出技术路线: Edge 无头模式 (--headless --disable-gpu --no-pdf-header-footer --print-to-pdf) + CSS @page size 控制尺寸; 用 Python 正则读 /Count 与 /MediaBox 验页数尺寸; 用 --screenshot + 看图做视觉 QA。导出 PDF 为 RGB, 胶印需印刷厂转 CMYK (已写入清单)。
+4.6 图表编号体系: Fig.1 示意柱状图 (relative frequency, arbitrary units), Fig.2 透明度光谱, Fig.3 审计链结构示意, Fig.4 90 分钟时间轴, Table 1 diff 对照表; 共 4 图 1 表, 符合 <=5 张限制。示意图 caption 均注明 replace with your own notebook export/screenshot before submission。
+4.7 降重诉求: 明确拒绝"降重"操作本身 (诚信红线), 转化为合规路径: extended paper 自查 + 规范引用 + 过程留痕 + AI 使用披露 (见 1.19)。
+4.8 视觉母题: 整海报模仿 Wolfram Notebook cell 结构, 各板块为 In[1]:= 至 In[7]:= 编号卡片, 卡片间细连接线串成执行流; 透明度光谱从左 Black box (near-black) 渐变到右 Transparent notebook (amber), M1/M2/M3 圆点落位 22%/48%/74%。
+
+========================================
+5. 任务进度
+========================================
+
+已完成并验证:
+5.1 poster/AILEM2027_Poster_XinJian_A0.html + .pdf (841x1189mm, 单页, 标题 100pt/板块题 48pt/正文 28pt/图注 22pt)。
+5.2 poster/AILEM2027_Poster_XinJian_16x9.html + .pdf (560x315mm, 单页, 同内容重排)。
+5.3 poster/AILEM2027_Poster_Companion_XinJian.md, 含: 137 词英文电梯陈述 (<=150 达标)、3 分钟线上汇报逐段脚本 (中文提示 + 英文口播 + 指屏位置, 按 0:00-3:00 分段)、5 条 Q&A 应答骨架 (初步结果能否支撑结论 / 为何 Wolfram 而非 Python / 非计算机专业学生能否用 / 如何评估学习效果 / 与现有 AI 素养教学区别及可推广性)、14 项打印上传检查清单、合规备注 (Pending Items)。
+5.4 视觉 QA 已做: 截图核验两版无文字重叠、无卡片碰撞、页脚完整; PDF 页数与 MediaBox 已程序化验证。
+5.5 红线自检全部通过: 正文约 300 词 (<=450), 无禁用词, 无品牌名, 无新增文献, preliminary 标注齐全, 二维码全占位, 资助声明与项目号在底部。
+
+当前卡点 (全部等待用户提供):
+5.6 摘要 PDF 原文始终未收到 (最核心)。
+5.7 三个二维码真实链接未提供。
+5.8 Wolfram notebook 真实截图未提供 (需替换 Fig.1 柱状图示意与 Fig.3 审计链示意)。
+5.9 Poster No. 未分配 (页眉留 Poster No. ____ 占位)。
+5.10 官方 poster guidelines 未收到 (收到后以官方为准重排, 不改内容)。
+
+后续计划:
+5.11 用户补材料后: 替换 QR、替换截图、填编号、按官方 guidelines 重排、对照 Erasmus+ 最新模板核免责声明措辞。
+5.12 提交前: 用户拿摘要原文对海报逐句终核 (红线 1.1 的最后防线); extended paper 自查相似性; 准备 AI 使用披露。
+5.13 工作区日志已记录于 .workbuddy/memory/2026-11-30.md。
+
+========================================
+6. 术语对照表 (本对话专属)
+========================================
+
+宝宝 = 用户本人 (称呼)。
+海村 = 助手自称 (写入用户档案 USER.md)。
+摘要 PDF = 论文摘要原文文件, 全部事实的最终依据, 尚未收到。
+草稿版 = 用户发来的整版已渲染海报图 (9 张截图批次中的第 1 张, 内容基线, 事实以其为口径落定)。
+M1 / M2 / M3 = Module 1 特征提取 / Module 2 LLM vs 人工标注 / Module 3 audit trail。
+In[n] = 海报 Wolfram Notebook cell 编号视觉母题 (In[1]:= 至 In[7]:=)。
+QR placeholder = 二维码虚线占位框 (三个: notebook templates / 90-minute lesson plan / abstract & contact)。
+companion = AILEM2027_Poster_Companion_XinJian.md 配套交付文档。
+preliminary = 试点定性观察的强制限定标签 (琥珀色 PRELIMINARY 徽章)。
+两版 = A0 竖版打印版 + 16:9 横屏版。
+红线 = 用户指令第二节"硬性内容红线", 违反即返工。
+
+========================================
+7. 遗留问题 / 缺少材料 / 待求证项
+========================================
+
+7.1 [P0] 摘要 PDF 原文未收到: 海报全部事实目前以用户确认的草稿版海报与手稿截图为基线; 投稿前必须以摘要原文逐句终核, 任何不一致以摘要为准回改海报。
+7.2 [P0] 三个二维码真实链接 (notebook 模板 / 90 分钟教案 / 摘要 PDF+联系方式) 未提供, 目前全为 QR placeholder; 替换后必须实扫测试。
+7.3 [P1] Wolfram notebook 真实截图: 替换 Fig.1 (特征输出示意) 与 Fig.3 (审计链示意); 截图需清晰、不裁关键界面元素, >=300dpi。
+7.4 [P1] 官方 poster guidelines 与最终尺寸: 收到后重排两版, 内容不改; Poster No. 收到后填入页眉。
+7.5 [P1] EU/Erasmus+ 免责声明现行官方措辞需用户对照最新模板逐字确认 (当前措辞为标准通行版本, 未自行改写)。
+7.6 [P2] A0 PDF 为 RGB 色彩, 胶印需印刷厂转 CMYK 并校深浅; 若印刷厂要求 3mm 出血需另出一版。
+7.7 [P2] AI 使用披露: 按 AILEM/Erasmus+ 申报要求如实说明 (海报事实与结论为本人研究, AI 仅承担排版与文字组织); 具体申报格式以会议要求为准。
+7.8 [P2] extended paper: 需用户自行在学校可用渠道做相似性自查; 两个理论锚点在论文正文须规范引用 (海报仅写 full references available in the extended paper)。
+7.9 [P2] 过程留痕: 建议用户保留 notebook 源文件、摘要各版草稿、投稿回执, 作为原创性自证材料。
+
+交接完毕。接手 AI 请首先阅读第 1 节红线与第 5 节卡点, 任何修改不得越过红线 1.1-1.15, 新事实只能来自摘要 PDF 或用户明确提供的材料。
