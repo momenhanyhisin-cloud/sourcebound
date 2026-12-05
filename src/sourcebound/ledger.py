@@ -39,7 +39,16 @@ class Claim:
 
 
 def load_source(path: str | Path) -> tuple[str, str]:
-    raw = Path(path).read_text(encoding="utf-8")
+    """Read a source document as normalised text.
+
+    PDFs go through the column-aware reading-order extractor, so a baseline
+    can be the approved artwork itself rather than a hand-made text dump.
+    Spans of a PDF-backed claim are offsets into that extracted, normalised
+    text; re-reading them requires the same extractor (``dual.extract``).
+    """
+    from . import dual
+
+    raw = dual.extract(path)
     return path.__str__(), textutil.normalize(raw)
 
 
