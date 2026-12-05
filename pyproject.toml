@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sourcebound"
+version = "0.1.0"
+description = "Compile source materials into verifiable deliverables, and stop the deliverable from drifting."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Xin Jian" }]
+keywords = ["provenance", "fidelity", "lint", "accessibility", "academic-writing"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Text Processing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pymupdf>=1.24"]
+
+[project.scripts]
+sourcebound = "sourcebound.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/momenhanyhisin-cloud/sourcebound"
+
+[tool.setuptools.packages.find]
+where = ["src"]
