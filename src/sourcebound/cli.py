@@ -13,6 +13,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import __version__
 from . import dual, ledger as ledger_mod, linter, measure as measure_mod, placeholder, receipt, textutil
 from . import rules_builtin as rb
 
@@ -36,7 +37,10 @@ def cmd_init(args) -> int:
     for src in args.source or []:
         if not Path(src).exists():
             return _fail(f"source not found: {src}")
-    data = ledger_mod.build(args.baseline, args.source or [])
+    try:
+        data = ledger_mod.build(args.baseline, args.source or [])
+    except dual.InputError as exc:
+        return _fail(str(exc))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -167,7 +171,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="sourcebound",
         description="Compile source materials into verifiable deliverables and block drift.",
     )
-    p.add_argument("--version", action="version", version="sourcebound 0.1.0")
+    p.add_argument("--version", action="version", version=f"sourcebound {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
 
     common = argparse.ArgumentParser(add_help=False)
