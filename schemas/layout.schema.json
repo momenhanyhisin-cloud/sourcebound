@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sourcebound.dev/schemas/layout.schema.json",
+  "title": "Layout spec",
+  "description": "Either written by hand or produced by `sourcebound measure`. Measured specs carry colours_by_usage and font_sizes_pt; hand-written ones may carry only fonts and colours.",
+  "type": "object",
+  "required": ["schema", "format", "page"],
+  "properties": {
+    "schema": { "const": "sourcebound/layout/1" },
+    "format": { "type": "string" },
+    "artifact": { "type": "string" },
+    "page": {
+      "type": "object",
+      "required": ["format", "width_mm", "height_mm", "pages"],
+      "properties": {
+        "format": { "type": "string" },
+        "width_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "height_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "pages": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "fonts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "pt"],
+        "properties": {
+          "role": { "enum": ["title", "section", "body", "caption"] },
+          "pt": { "type": "number", "exclusiveMinimum": 0 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "font_sizes_pt": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pt", "chars"],
+        "properties": { "pt": { "type": "number" }, "chars": { "type": "integer" } }
+      }
+    },
+    "colours": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+    },
+    "colours_by_usage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["colour", "share"],
+        "properties": {
+          "colour": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "share": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "line_height": { "type": "number", "exclusiveMinimum": 0 },
+    "figures": { "type": "array", "items": { "type": "object" } },
+    "tables": { "type": "array", "items": { "type": "object" } },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": { "name": { "type": "string" }, "words": { "type": "integer", "minimum": 0 } }
+      }
+    },
+    "decor": { "type": "object", "additionalProperties": { "type": ["boolean", "number"] } },
+    "whitespace_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+    "provenance": { "type": "string" }
+  }
+}

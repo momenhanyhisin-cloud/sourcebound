@@ -1,0 +1,160 @@
+{
+  "schema": "sourcebound/rules/1",
+  "name": "ailem2027/poster",
+  "profile": "poster",
+  "note": "Every parameter below is transcribed from the handover memo section 1 (red lines) and section 4 (frozen wording). Nothing here is invented.",
+  "rules": [
+    "R01",
+    "R01w",
+    "R02",
+    "R02b",
+    "R03",
+    "R04",
+    "R05",
+    "R05b",
+    "R05c",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19"
+  ],
+  "severity_overrides": {
+    "R12": "warn",
+    "R01w": "warn"
+  },
+  "severity_note": "R12 is a warn because the delivered artwork already uses an undeclared grey (#4A4A4A) for secondary labels: the deviation is reported, the author decides whether to remove it or amend the colour rule. R01w is a warn because baseline-only claims are a traceability gap, not a false statement.",
+  "content": {
+    "min_sentence_chars": 12,
+    "structural_patterns": [
+      "^In\\[\\d+\\]\\s*:=",
+      "^M[123]$",
+      "^f\\d(\\s|$)",
+      "^0-15",
+      "^QR\\b",
+      "^placeholder\\b"
+    ],
+    "preliminary_token": "preliminary",
+    "required_strings": [
+      {
+        "id": "R02b",
+        "text": "Not a controlled study - no inferential statistics reported"
+      },
+      {
+        "id": "R02",
+        "text": "Evidence boundary: preliminary, self-reported notes from the author's own study group"
+      }
+    ],
+    "banned_patterns": [
+      {
+        "id": "R03",
+        "pattern": "\\bsignifican(t|ce|tly)\\b",
+        "message": "quantifier that implies a tested effect",
+        "suggestion": "state what was observed; drop the statistical framing"
+      },
+      {
+        "id": "R03",
+        "pattern": "\\bimproved\\s+by\\s+\\d+",
+        "message": "effect size with no test behind it",
+        "suggestion": "remove the number"
+      },
+      {
+        "id": "R03",
+        "pattern": "\\b(proved|proves|proven)\\b",
+        "message": "proof claim",
+        "suggestion": "use 'observed' or delete"
+      },
+      {
+        "id": "R03",
+        "pattern": "\\bdemonstrat\\w*\\s+that\\b",
+        "message": "causal/evidential claim",
+        "suggestion": "describe the artefact, not an effect"
+      }
+    ],
+    "brands": ["ChatGPT", "GPT-4", "GPT-3", "Claude", "Gemini", "Copilot", "Llama", "DeepSeek", "Ernie"],
+    "allowed_years": ["2027"],
+    "allowed_anchors": [
+      "Columbia-school sociolinguistics",
+      "Oxford-United Nations online course on AI, Law and Justice"
+    ],
+    "reference_pointer": "Full references available in the extended paper",
+    "snippet_label": "Illustrative snippet - full notebook shared as downloadable template",
+    "code_markers": ["WordFrequency[", "BarChart[", "StringCount["],
+    "term_variants": {
+      "code-switching indices": ["code switching indices", "codeswitching indices", "code-switch indices"],
+      "register markers": ["register-marker", "register markerss"],
+      "lexical density": ["lexical-density"],
+      "audit trail": ["audittrail"]
+    },
+    "banned_self_praise": [
+      "award-winning",
+      "award winning",
+      "world-first",
+      "world first",
+      "groundbreaking",
+      "revolutionary",
+      "state of the art",
+      "guarantee"
+    ],
+    "qr_slots": 3,
+    "evasion_patterns": ["降重", "降AIGC", "规避查重", "绕过查重", "bypass plagiarism check"]
+  },
+  "layout": {
+    "formats": {
+      "A0": { "width_mm": 841.0, "height_mm": 1189.0 },
+      "slide16x9": { "width_mm": 560.0, "height_mm": 315.0 }
+    },
+    "page_tolerance_mm": 0.5,
+    "font_minima_pt_by_format": {
+      "A0": { "title": 100, "section": 48, "body": 28, "caption": 22 },
+      "slide16x9": { "title": 38, "section": 17, "body": 11, "caption": 8.5 }
+    },
+    "font_tolerance_pt": 0.6,
+    "palette": ["#1B3A6B", "#1A1A1A", "#D97706", "#FFFFFF"],
+    "min_body_contrast": 7.0,
+    "line_height_range": [1.2, 1.3],
+    "decor_limits": {
+      "decorative_illustrations": 0,
+      "ai_abstract_graphics": 0,
+      "gradients": 1,
+      "shadows": 0,
+      "emoji": 0,
+      "animations": 0,
+      "icons": 5
+    },
+    "count_limits": {
+      "images_max": 5,
+      "body_words_max": 450,
+      "section_words_max": 90,
+      "whitespace_min": 0.25
+    },
+    "body_exclude_patterns": [
+      "Funded by the European Union",
+      "Erasmus\\+ KA220",
+      "Project ID KA220",
+      "Views and opinions expressed",
+      "for them\\.$",
+      "^Keywords:",
+      "^In\\[\\d+\\]",
+      "^Fig\\.",
+      "^Table \\d",
+      "^Poster presentation",
+      "^AILEM 2027",
+      "^Teaching the Future",
+      "^13-14 May 2027",
+      "^Zhengzhou University",
+      "^momen\\.hany\\.hisin@gmail\\.com",
+      "^Xin Jian$",
+      "^QR\\b"
+    ]
+  }
+}
