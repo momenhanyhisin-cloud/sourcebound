@@ -1,0 +1,12 @@
+# Starter demo constraints (SYNTHETIC)
+
+Written for this repository's tests. The "project" is fictional.
+
+Prohibitions for the weekly report:
+- No causal or proof wording. The count is descriptive only.
+- No self-praise. Describe what happened, not how good it was.
+- No citations may be added; the report has no bibliography.
+- The pilot schedule stays a placeholder until the branch manager confirms it.
+
+Frozen wording:
+- These are preliminary observations from one branch, not a measured effect.

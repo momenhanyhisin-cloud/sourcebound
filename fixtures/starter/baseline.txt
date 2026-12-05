@@ -1,0 +1,17 @@
+# Starter demo baseline (SYNTHETIC)
+
+This document is a made-up internal report written for this repository's tests. It is not anyone's real research and contains no real facts.
+
+The reading-room pilot ran for four weeks in one branch library.
+
+Staff recorded opening hours and visitor counts on a shared sheet.
+
+Visitor notes were collected on paper at the exit desk.
+
+The sheet shows more evening visits in week three than in week one.
+
+These are preliminary observations from one branch, not a measured effect.
+
+The pilot schedule is to be confirmed by the branch manager.
+
+Next step: repeat the count in a second branch before drawing conclusions.

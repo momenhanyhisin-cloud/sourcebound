@@ -1,0 +1,40 @@
+{
+  "schema": "sourcebound/rules/1",
+  "name": "starter/document",
+  "profile": "document",
+  "note": "A minimal, project-neutral starting pack. It runs only checks whose parameters are either empty or generic. Copy it, rename it, and transcribe YOUR project's prohibitions into the parameter blocks before relying on it. It intentionally contains no layout rules: add R09-R14 only when you have a layout spec.",
+  "rules": [
+    "R01",
+    "R01w",
+    "R03",
+    "R05",
+    "R08",
+    "R18",
+    "R19"
+  ],
+  "content": {
+    "min_sentence_chars": 12,
+    "structural_patterns": [
+      "^#{1,6}\\s",
+      "^\\|",
+      "^[-*]\\s"
+    ],
+    "banned_patterns": [
+      {
+        "id": "R03",
+        "pattern": "\\b(proved|proves|proven)\\b",
+        "message": "proof claim without a test behind it",
+        "suggestion": "state what was observed, or cite the test"
+      }
+    ],
+    "allowed_years": [],
+    "banned_self_praise": [
+      "award-winning",
+      "groundbreaking",
+      "revolutionary",
+      "state of the art",
+      "world-first",
+      "guarantee"
+    ]
+  }
+}

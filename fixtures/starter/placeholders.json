@@ -1,0 +1,13 @@
+{
+  "schema": "sourcebound/placeholders/1",
+  "artifact": "starter demo report",
+  "placeholders": [
+    {
+      "id": "ph-schedule",
+      "marker": "to be confirmed",
+      "owner_question": "Pilot schedule, to be set by the branch manager.",
+      "blocking": true,
+      "resolved": false
+    }
+  ]
+}
