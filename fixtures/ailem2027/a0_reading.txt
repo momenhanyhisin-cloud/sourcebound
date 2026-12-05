@@ -1,0 +1,151 @@
+AILEM 2027 — INTERNATIONAL CLOSING CONFERENCE Funded by the European Union Erasmus+ KA220-HED-D6888EC3 Transparent AI in the LSP Classroom: A Student-Designed Wolfram Notebook Framework for Critical Sociolinguistic Analysis
+
+Zhengzhou University · School of Physical Education, Department of Sports Tourism and Foreign Languages momen.hany.hisin@gmail.com
+
+Teaching the Future: Artificial Intelligence Meets Language for Specific Purposes — Erasmus+ KA220-HED project closing international conference 13–14 May 2027 · Osijek, Croatia · Host: University of Osijek · FERIT
+
+Transparent notebook-based computation teaches both linguistic content and responsible AI use — no specialised software needed.
+
+Keywords: LSP pedagogy · computational thinking · Wolfram Notebook · LLM transparency · sociolinguistic annotation · AI ethics
+
+Project ID KA220-HED-D6888EC3 / Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the granting authority. Neither the European Union nor the granting authority can be held responsible for them.
+
+Xin Jian
+
+QR placeholder
+
+Making the black box visible in the LSP classroom.
+
+Poster presentation · Online participation · Poster No. ____
+
+In[1] := Background & Gap
+
+LSP students increasingly rely on commercial large language models for text analysis.
+
+01 The model’s processing of linguistic data cannot be audited.
+
+02 Social meaning may be over-simplified, mis-attributed, or left silently biased.
+
+03 Transparent, reproducible classroom tools remain scarce.
+
+Theoretical anchors: Columbia-school sociolinguistics; Oxford–United Nations online course on AI, Law and Justice. Full references available in the extended paper.
+
+In[2] := Framework Overview
+
+Corpus → Module 1 → Feature plots
+
+LLM summary → Module 2 → Divergence report
+
+Notebook → Module 3 → Shareable audit trail
+
+M1 M2 M3
+
+Black box Transparent notebook
+
+Commercial chatbot: answer only, process hidden
+
+Fig. 2 Transparency spectrum: positioning of the three modules.
+
+Responsible AI use in language education
+
+AI literacy & teacher professional development
+
+Large language models in language teaching
+
+Conference call-for-contribution strands addressed by this framework.
+
+Notebook templates downloadable .nb files
+
+Every step inspectable, re-runnable, shareable
+
+QR placeholder
+
+In[3] := Module 1 — Text
+
+Feature Extraction
+
+Reproducible extraction of lexical density, register markers and code-switching indices on short sociolinguistic corpora.
+
+ILLUSTRATIVE SNIPPET counts = WordFrequency[sociolinguisticText]; BarChart[counts, ChartLabels -> Automatic]; StringCount[corpusText, registerMarker]
+
+Illustrative snippet — full notebook shared as downloadable template.
+
+f1 f2 f3 f4 f5 Fig. 1 Schematic feature output (relative frequency, arbitrary units) — replace with your own notebook export before submission.
+
+Runs without prior programming background.
+
+Module 2 — LLM vs. Human Annotation
+
+In[4] :=
+
+Students contrast an LLM discourse summary with their own annotation and record where the two diverge.
+
+Dimension LLM summary Human annotation
+
+Over- simplification
+
+variation compressed
+
+Social meaning attribution may be missing
+
+Unstated bias left implicit named by the learner
+
+Table 1 Comparison dimensions of the module surfaces (illustrative layout) — populate with your own corpus.
+
+The learner, not the model, decides what counts as evidence.
+
+90-minute lesson plan classroom adaptation
+
+variation retained
+
+situated in context
+
+In[5] := Module 3 — Audit
+
+Trail
+
+Every processing step is documented in a shareable notebook.
+
+Input corpus and parameters recorded
+
+Code each cell kept beside its output
+
+Note learner commentary attached
+
+Share notebook exported for reuse
+
+Fig. 3 Schematic audit-trail structure of one notebook session — replace with your own notebook screenshot before submission.
+
+An audit trail commercial chatbots do not provide.
+
+In[6] := Pilot
+
+Observations
+
+Notebook users — more nuanced reflection on register variation.
+
+Chatbot-only peers — conclusions less bound to social context.
+
+Evidence boundary: preliminary, self-reported notes from the author’s own study group. Not a controlled study — no inferential statistics reported.
+
+In[7] := Classroom
+
+Application 90 MINUTES
+
+0–15 Teacher demonstrates Module 1
+
+15–40 Groups run the Module 2 comparison
+
+40–65 Groups discuss model bias
+
+Fig. 4 90-minute classroom timeline.
+
+Adaptable to undergraduate sociolinguistics or ESP courses.
+
+Abstract & contact PDF + email
+
+QR placeholder
+
+PRELIMINARY
+
+65–90 Share notebooks, write reflections
