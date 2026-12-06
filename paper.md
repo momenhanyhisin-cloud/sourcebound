@@ -7,7 +7,7 @@ tags:
   - academic writing
   - evaluation
 authors:
-  - name: Xin Jian
+  - name: Jin Xi
     affiliation: 1
 affiliations:
   - name: Zhengzhou University, China

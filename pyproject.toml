@@ -9,7 +9,7 @@ description = "Compile source materials into verifiable deliverables, and stop t
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Xin Jian" }]
+authors = [{ name = "Jin Xi" }]
 keywords = ["provenance", "fidelity", "lint", "accessibility", "academic-writing"]
 classifiers = [
   "Programming Language :: Python :: 3",
