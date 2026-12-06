@@ -1,8 +1,10 @@
 # Verification report — re-run on 2026-12-06 (substance check, not badge recital)
 
 Method: shallow-cloned the five Python repos from GitHub main and ran `python -m unittest
-discover -s tests` locally; queried shields badges for all eight repos; resolved citation keys
-against each .bib; grepped forbidden AILEM terms; recomputed precision/power targets.
+discover -s tests` locally (sourcebound re-run from the working checkout after adding the
+auditkit facade: 93 tests, of which 13 are facade tests); queried shields badges for all eight
+repos; resolved citation keys against each .bib; grepped forbidden AILEM terms; recomputed
+precision/power targets.
 
 ## 1 Tests actually executed (local re-run)
 | repo | tests | result |
@@ -11,8 +13,8 @@ against each .bib; grepped forbidden AILEM terms; recomputed precision/power tar
 | deixis-probe | 16 | OK |
 | bias-lens | 40 | OK |
 | evidex | 206 | OK |
-| sourcebound | 80 | OK |
-| **total** | **355** | all OK |
+| sourcebound | 93 | OK |
+| **total** | **368** | all OK |
 
 ## 2 CI badges (all eight public repos)
 veritext, deixis-probe, bias-lens, evidex, sourcebound, school-radar, nihongo-prep-hub,

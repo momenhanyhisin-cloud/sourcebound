@@ -23,8 +23,8 @@ core, so the family never overclaims its scope.
 | Construct validity (probe) | deixis-probe | deixis-probe | 16 | CS activation hypothesis NOT supported: 0.47 vs 0.44, Fisher p=1.00; single AI-assisted coder disclosed | `paper/labels_are_not_meanings.md` (theory note) |
 | Evidence chain | evidex | evidex | 206 | synthetic LODO 0.9959 vs real best-candidate 0.860 (rank 1) vs 1.000; 1/1132 pairs ≥80% coverage; 322/332 no shared term | `paper/negative_result_draft.md` (draft) |
 | Evidence chain (intra-text) | veritext | veritext | 13 | C1–C5 consistency diagnostics (numeric conflict, dangling reference, empty causality, unsupported universal, bare number); pure stdlib | README (no aggregate score claimed) |
-| Provenance / drift gate | sourcebound | sourcebound | 80 | 23 rule ids / 21 machine-checked; 66/77 claims trace only to baseline, surfaced as standing warning | `paper.md` (JOSS draft) |
-| Reproducibility | CI + SHA-256 | all five Python repos | 355 total | every push runs tests + fixture checksums; badges green | repo CI configs |
+| Provenance / drift gate | sourcebound | sourcebound | 93 | 23 rule ids / 21 machine-checked; 66/77 claims trace only to baseline, surfaced as standing warning | `paper.md` (JOSS draft) |
+| Reproducibility | CI + SHA-256 | all five Python repos | 368 total | every push runs tests + fixture checksums; badges green | repo CI configs |
 
 Outside the audit core (infrastructure, not evaluation tools): school-radar, nihongo-prep-hub,
 opportunity-radar. Counting them in the "eight public repositories" claim is correct; counting
@@ -53,5 +53,5 @@ SHA-256 and runs CI on push, so a cited number can be regenerated from the cited
 2. Wider transformation families T (paraphrase, round-trip translation) with human validation
    of "meaning-preserving", and larger samples (n ≥ 30 topics for bias-lens; multiple human
    corpora) before any stability claim is tightened.
-3. A unified CLI facade over the family, kept inside existing repos so the public-repo count
-   stays eight.
+3. Unified CLI facade: implemented as `python -m sourcebound.auditkit` (13 facade tests,
+   included in the 93); kept inside sourcebound so the public-repo count stays eight.

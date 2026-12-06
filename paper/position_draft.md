@@ -48,7 +48,7 @@ baseline. Provenance here follows the spirit of W3C PROV [@moreau2013] at the de
 boundary.
 
 **Layer 4 — Reproducibility.** Does a fresh machine regenerate the same numbers? All four
-instruments ship their data, pin it by SHA-256, and re-run their tests (355 across the five
+instruments ship their data, pin it by SHA-256, and re-run their tests (368 across the five
 Python projects) on every push via continuous integration, following reproducibility
 principles that treat data, code and workflow as citable artifacts [@stodden2016].
 

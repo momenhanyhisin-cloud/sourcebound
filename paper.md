@@ -106,7 +106,7 @@ without inheriting one project's prohibitions.
 
 # Quality control
 
-The repository ships 80 unit tests, including true negatives on the real artwork and true
+The repository ships 93 unit tests, including true negatives on the real artwork and true
 positives on injected violations, run on every push by GitHub Actions continuous
 integration. Data fixtures are pinned by SHA-256 checksums. The software is released under
 the MIT licence, is installable from source with `pip`, and documents its exit-code
