@@ -8,7 +8,7 @@ A rule that no test fires is a rule this repository may not claim. If you add a 
 
 ```bash
 export PYTHONPATH=src
-python3 -m unittest discover -s tests -t tests        # 80 tests, ~2 s
+python3 -m unittest discover -s tests -t tests        # 93 tests, ~3 s
 python3 -m sourcebound init --baseline fixtures/ailem2027/a0_reading.txt \
     --source fixtures/ailem2027/handover_memo.txt --out /tmp/ledger.json
 python3 -m sourcebound lint --text fixtures/ailem2027/a0_reading.txt \
