@@ -32,7 +32,8 @@ an a priori category.
 | [opportunity-radar](https://github.com/momenhanyhisin-cloud/opportunity-radar) | applied | node --check + sha256 |
 
 368 tests in total — 355 across the five research projects, plus 13 for the audit CLI; the three
-applied projects are excluded. A fresh clone reproduces the reported numbers.
+applied projects are excluded. A fresh clone reproduces the reported numbers. The sourcebound archive carries a DOI:
+v0.2.0 is [10.5281/zenodo.24911930](https://doi.org/10.5281/zenodo.24911930).
 
 ## Manuscripts (drafts, not published)
 

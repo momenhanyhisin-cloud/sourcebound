@@ -14,6 +14,8 @@ affiliations:
     index: 1
 date: 6 December 2026
 bibliography: paper.bib
+repository: https://github.com/momenhanyhisin-cloud/sourcebound
+archive: https://doi.org/10.5281/zenodo.24911930
 ---
 
 # Summary
@@ -111,7 +113,10 @@ positives on injected violations, run on every push by GitHub Actions continuous
 integration. Data fixtures are pinned by SHA-256 checksums. The software is released under
 the MIT licence, is installable from source with `pip`, and documents its exit-code
 contract (0 pass, 1 violation or blocking placeholder, 2 bad input) and its honest limits
-in the README.
+in the README. Version 0.2.0 is archived at
+https://doi.org/10.5281/zenodo.24911930 (concept DOI 10.5281/zenodo.24911929), so the
+exact code this paper describes stays retrievable even if the repository is rewritten
+later.
 
 # Acknowledgements
 

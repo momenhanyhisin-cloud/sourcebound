@@ -1,5 +1,7 @@
 # sourcebound
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24911930-blue)](https://doi.org/10.5281/zenodo.24911930)
+
 Compile a set of source materials into a deliverable, and stop the deliverable from drifting away from those materials.
 
 Most provenance tooling asks one question: *is there a citation, and does it support the sentence?* sourcebound asks a second question that those tools do not model: **is any sentence saying something this project is forbidden to say?** The forbidden list is data, not a style guide — it is a rule pack the linter executes, and a violation fails the build.
@@ -110,3 +112,14 @@ tests/              93 tests: true negatives on the real artwork, true positives
 ## Licence
 
 MIT. The AILEM fixtures are the author's own conference materials and are included so the checks can be reproduced; the starter fixtures are synthetic and labelled as such.
+
+## Citing this software
+
+To point at the exact archived version:
+
+> Jin, Xi. *sourcebound v0.2.0*. Zenodo, 7 December 2026.
+> <https://doi.org/10.5281/zenodo.24911930>
+
+The concept DOI <https://doi.org/10.5281/zenodo.24911929> always resolves to the newest
+release. The archived snapshot is the source zip of tag `v0.2.0`, pinned by SHA-256 on the
+Zenodo record page.
