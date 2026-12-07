@@ -1,5 +1,7 @@
 # Jin Xi (靳玺) — public CV summary
 
+**ORCID:** [0009-0003-2131-501X](https://orcid.org/0009-0003-2131-501X)
+
 > Contact is intentionally omitted from this public file; a full CV with contact details is
 > available on request. Nothing below is a published result: four write-ups are drafts and one
 > is a proposal.
