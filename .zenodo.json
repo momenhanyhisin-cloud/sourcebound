@@ -1,0 +1,24 @@
+{
+  "title": "sourcebound",
+  "description": "Audit tooling for language-technology evaluation. It binds each sentence of a deliverable to a span in an approved source and fails the build when a sentence cannot be located there, or breaks a prohibition the project has written down. One of five research repositories: 355 research tests plus 13 for the audit CLI, run in CI on every push; data fixtures are hash-pinned.",
+  "creators": [
+    {
+      "name": "Jin, Xi",
+      "orcid": "0009-0003-2131-501X",
+      "affiliation": "Zhengzhou University",
+      "type": "ProjectMember"
+    }
+  ],
+  "version": "0.2.0",
+  "access_right": "open",
+  "keywords": [
+    "provenance",
+    "reproducibility",
+    "evaluation",
+    "NLP",
+    "audit"
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "language": "eng"
+}
