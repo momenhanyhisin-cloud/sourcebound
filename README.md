@@ -88,6 +88,8 @@ Repositories that are not installed are reported as `absent` and never counted. 
 
 Two rules are deliberately weakened in that pack, and the pack says so: `severity_overrides` demotes R12 (the delivered artwork really does use a fourth grey, `#4A4A4A`, for 29% of its text) and R01w (66 of 77 claims currently trace only to the poster, because the abstract PDF has not arrived). A linter that hid those two facts by tuning thresholds would be worse than no linter.
 
+A design note on **claim migration** — provenance when a claim moves from an abstract to a full text or a summary, including hedge loss and causal upgrade — is in [`docs/claim-migration.md`](docs/claim-migration.md). It is a proposal, not an implemented rule pack.
+
 ## Honest limits
 
 - Token comparison is lexical. Reordering a clause or swapping a synonym pair for another is caught; a paraphrase that keeps every word is not a thing.
