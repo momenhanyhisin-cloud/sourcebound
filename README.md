@@ -105,7 +105,14 @@ A design note on **aggregation as a provenance problem** — a proposed R20 for
 checking that a total and its parts in the ledger add up, why top-down rewriting
 is the biased direction, and an `as_of` field for source versions — is in
 [`docs/coherence-and-reconciliation.md`](docs/coherence-and-reconciliation.md).
-It is a proposal, not an implemented rule pack.
+
+
+A note on **agent traces, parameter checks and multi-turn drift** — why a
+sentence saying an action happened is not evidence, a proposed tool-span record
+with `turn` and `in_domain`, why a system prompt is not an enforcement
+boundary, and how the record maps onto the R-A1–R-A5 proposals — is in
+[`docs/agent-tool-trace.md`](docs/agent-tool-trace.md). It is a proposal, not an
+implemented rule pack.
 
 ## Honest limits
 
