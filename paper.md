@@ -29,7 +29,7 @@ model: *is any sentence saying something this project is forbidden to say?* The 
 list is data, not a style guide — it is a rule pack the linter executes, and a violation
 fails the build.
 
-The tool has four layers, each usable on its own. (1) A **claim ledger** (`init`) splits an
+The tool has five layers, each usable on its own. (1) A **claim ledger** (`init`) splits an
 approved baseline into sentence-sized claims and records, for each, the source file, the
 character span and the line where it can be found; a sentence with no claim is *unbound*
 and fails the lint. (2) A **drift linter** (`lint`) executes a parameterised rule pack
@@ -39,10 +39,12 @@ human-readable Markdown and machine-readable JSON with exit codes 0/1/2. (3) A
 **placeholder contract** (`release`) keeps the release gate closed while any blocking gap
 is open or a declared marker has been quietly deleted. (4) A **dual-layout consistency**
 check (`verify`) compares the token multisets of two layouts of the same content, so
-re-flowing is allowed but retyping is not. A `measure` command reads a rendered PDF and
-reports page size, font-size histogram, text colours and whitespace share. The package is
-pure Python (≥3.10) with no runtime dependencies; PDF reading and measuring use `pymupdf`
-as an optional extra.
+re-flowing is allowed but retyping is not. (5) A **span re-verification** command
+(`ledger check`) re-reads every recorded source span and reports whether it still
+resolves, catching a source that was edited after the ledger was built. A `measure`
+command reads a rendered PDF and reports page size, font-size histogram, text colours and
+whitespace share. The package is pure Python (≥3.10) with no runtime dependencies; PDF
+reading and measuring use `pymupdf` as an optional extra.
 
 # Statement of need
 
@@ -109,7 +111,7 @@ without inheriting one project's prohibitions.
 
 # Quality control
 
-The repository ships 93 unit tests, including true negatives on the real artwork and true
+The repository ships 98 unit tests, including true negatives on the real artwork and true
 positives on injected violations, run on every push by GitHub Actions continuous
 integration. Data fixtures are pinned by SHA-256 checksums. The software is released under
 the MIT licence, is installable from source with `pip`, and documents its exit-code
