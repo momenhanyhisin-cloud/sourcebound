@@ -101,6 +101,12 @@ restrictor that token comparison cannot see) — is in
 [`docs/grammaticalization-direction.md`](docs/grammaticalization-direction.md).
 It is a proposal, not an implemented rule pack.
 
+A design note on **aggregation as a provenance problem** — a proposed R20 for
+checking that a total and its parts in the ledger add up, why top-down rewriting
+is the biased direction, and an `as_of` field for source versions — is in
+[`docs/coherence-and-reconciliation.md`](docs/coherence-and-reconciliation.md).
+It is a proposal, not an implemented rule pack.
+
 ## Honest limits
 
 - Token comparison is lexical. Reordering a clause or swapping a synonym pair for another is caught; a paraphrase that keeps every word is not a thing.
