@@ -42,9 +42,10 @@ check (`verify`) compares the token multisets of two layouts of the same content
 re-flowing is allowed but retyping is not. (5) A **span re-verification** command
 (`ledger check`) re-reads every recorded source span and reports whether it still
 resolves, catching a source that was edited after the ledger was built. A `measure`
-command reads a rendered PDF and reports page size, font-size histogram, text colours and
-whitespace share. The package is pure Python (≥3.10) with no runtime dependencies; PDF
-reading and measuring use `pymupdf` as an optional extra.
+command reads a rendered PDF and
+reports page size, font-size histogram, text colours and whitespace share. The package is
+pure Python (≥3.10) with no runtime dependencies; PDF reading and measuring use `pymupdf`
+as an optional extra.
 
 # Statement of need
 
@@ -111,7 +112,7 @@ without inheriting one project's prohibitions.
 
 # Quality control
 
-The repository ships 98 unit tests, including true negatives on the real artwork and true
+The repository ships 101 unit tests, including true negatives on the real artwork and true
 positives on injected violations, run on every push by GitHub Actions continuous
 integration. Data fixtures are pinned by SHA-256 checksums. The software is released under
 the MIT licence, is installable from source with `pip`, and documents its exit-code

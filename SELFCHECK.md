@@ -8,7 +8,7 @@ Run on 2026-12-05 in the build environment, against the bundled fixtures. Everyt
 |---|---|---|
 | A0 lint | `lint --text fixtures/ailem2027/a0_reading.txt --layout layout_a0.json` | **PASS**, 0 errors, 2 warnings |
 | 16:9 lint | `lint --text fixtures/ailem2027/16x9_reading.txt --layout layout_16x9.json` | **PASS**, 0 errors, 2 warnings |
-| Tests | `python3 -m unittest discover -s tests -t tests` | **98 passed** on Python 3.12 and 3.10 (the ledger is built in-process, never read from a committed copy; 4 PDF-baseline tests skip when pymupdf is absent) |
+| Tests | `python3 -m unittest discover -s tests -t tests` | **101 passed** on Python 3.12 and 3.10 (the ledger is built in-process, never read from a committed copy; 5 PDF-baseline tests skip when pymupdf is absent) |
 | Dual layout | `verify --left A0.pdf --right 16x9.pdf --geometry` | identical token multisets; 841.0×1188.9mm and 559.8×315.0mm, one page each |
 
 The two warnings are kept on purpose:
@@ -86,4 +86,5 @@ One real defect was found and fixed while adding the PDF-baseline tests: in a si
 
 | Check | Result |
 |---|---|
-| `ledger check` on a freshly built fixture ledger (`tests/test_ledger_check.py`, 5 tests) | 77 span(s) checked, 0 issue(s), SPANS OK; edited text reports `text_mismatch` and exits 1; a deleted source reports `missing_file`; relative paths resolve against `--root` |
+| `ledger check` on a freshly built fixture ledger (`tests/test_ledger_check.py`, 7 tests) | 77 span(s) checked, 0 issue(s), SPANS OK; edited text reports `text_mismatch` and exits 1; a deleted source reports `missing_file`; all drift kinds plus malformed spans are reported without crashing; relative paths resolve against `--root` |
+| PDF-backed span re-check (`tests/test_pdf_init.py`) | a ledger built from a PDF passes `ledger check` through the same column-aware extractor; 5 PDF tests skip without pymupdf |
