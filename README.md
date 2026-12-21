@@ -90,6 +90,8 @@ Two rules are deliberately weakened in that pack, and the pack says so: `severit
 
 A design note on **claim migration** — provenance when a claim moves from an abstract to a full text or a summary, including hedge loss and causal upgrade — is in [`docs/claim-migration.md`](docs/claim-migration.md). It is a proposal, not an implemented rule pack.
 
+A second proposal, **discourse provenance** (M7–M12), adds the discourse layer: attribution loss, nucleus/satellite promotion, argument reversal, implicit relation upgrade, entity-chain break, and time-anchor loss. See [`docs/discourse-provenance.md`](docs/discourse-provenance.md). It is also a proposal, not an implemented rule pack.
+
 ## Honest limits
 
 - Token comparison is lexical. Reordering a clause or swapping a synonym pair for another is caught; a paraphrase that keeps every word is not a thing.
