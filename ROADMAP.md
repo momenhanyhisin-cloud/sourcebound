@@ -17,7 +17,7 @@ These gate the AILEM submission itself and the R01w warning count (66 of 77 clai
 - **A second real rule pack** (candidate: an AI-in-higher-education policy document), to prove the pack format generalises beyond posters. Blocked on receiving the source document; the synthetic starter pack is the interim proof.
 - **`verify` for DOCX/HTML pairs**: `dual.extract` already reads HTML; DOCX would need a dependency decision (the no-runtime-dependency rule stays).
 - **Receipt JSON alongside HTML**, so a CI job can archive machine-readable provenance without parsing HTML.
-- **Span re-verification command** (`ledger check`): re-read every recorded span and report any that no longer resolve — useful after a source document is edited.
+- ~~**Span re-verification command** (`ledger check`)~~ — implemented (unreleased): re-reads every recorded span, reports drift kinds, exit 0/1/2, `--root` for relative paths.
 
 ## Explicitly not planned
 

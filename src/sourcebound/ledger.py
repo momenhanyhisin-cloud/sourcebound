@@ -154,3 +154,105 @@ def map_sentence(sentence: str, ledger: dict) -> list[str]:
         if needle and needle in norm:
             hits.append(claim["id"])
     return hits
+
+
+def check_spans(data: dict, root: str | Path | None = None) -> dict:
+    """Re-read every recorded span and report any that no longer resolves.
+
+    This is a read-only integrity check, not a linter rule. It catches the
+    failure mode that a file-based provenance ledger is most exposed to: the
+    source document changes after the ledger was built, so the recorded
+    character offsets either point at different text or fall past the end.
+
+    Relative source paths resolve against ``root`` (default: current working
+    directory), because ledgers are often built in one checkout and checked in
+    another. PDF sources go through the same column-aware extractor as
+    ``build()``; spans are offsets into the normalised text in both cases.
+    """
+    base = Path(root) if root is not None else Path.cwd()
+    cache: dict[str, str] = {}
+    issues: list[dict] = []
+    checked = 0
+    skipped_unverified = 0
+
+    for claim in data.get("claims", []):
+        cid = claim.get("id", "?")
+        span = claim.get("source_span")
+        status = claim.get("status")
+        if not span:
+            if status == "verified":
+                issues.append({
+                    "id": cid,
+                    "kind": "missing_span",
+                    "detail": "verified claim has no source_span",
+                })
+            else:
+                skipped_unverified += 1
+            continue
+
+        checked += 1
+        file_ref = str(span.get("file", ""))
+        path = Path(file_ref)
+        if not path.is_absolute():
+            path = base / path
+        key = str(path.resolve())
+        if key not in cache:
+            if not path.exists():
+                issues.append({
+                    "id": cid,
+                    "kind": "missing_file",
+                    "detail": f"source file not found: {file_ref}",
+                })
+                continue
+            try:
+                _, norm = load_source(path)
+            except Exception as exc:  # unreadable / corrupt PDF or text
+                issues.append({
+                    "id": cid,
+                    "kind": "unreadable_file",
+                    "detail": f"{file_ref}: {type(exc).__name__}: {exc}",
+                })
+                continue
+            cache[key] = norm
+
+        norm = cache[key]
+        try:
+            start = int(span.get("start", -1))
+            end = int(span.get("end", -1))
+        except (TypeError, ValueError):
+            issues.append({
+                "id": cid,
+                "kind": "bad_span",
+                "detail": f"non-integer offsets in {file_ref}",
+            })
+            continue
+        if start < 0 or end < start or end > len(norm):
+            issues.append({
+                "id": cid,
+                "kind": "out_of_range",
+                "detail": f"span [{start}, {end}) outside {file_ref} ({len(norm)} chars)",
+            })
+            continue
+        expected = textutil.normalize(claim.get("text", ""))
+        actual = norm[start:end]
+        if actual != expected:
+            issues.append({
+                "id": cid,
+                "kind": "text_mismatch",
+                "detail": f"span [{start}, {end}) now reads {actual[:80]!r}",
+            })
+            continue
+        recorded_line = span.get("line")
+        if recorded_line is not None and int(recorded_line) != textutil.line_of(norm, start):
+            issues.append({
+                "id": cid,
+                "kind": "line_mismatch",
+                "detail": f"recorded line {recorded_line}, now {textutil.line_of(norm, start)}",
+            })
+
+    return {
+        "checked": checked,
+        "skipped_unverified": skipped_unverified,
+        "issues": issues,
+        "ok": not issues,
+    }

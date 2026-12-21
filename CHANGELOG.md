@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-12-22
+
+- Added `sourcebound ledger check --ledger ledger.json [--root DIR] [--json OUT]`: re-reads every recorded span through the same text/PDF extractor used by `init`, reports `text_mismatch`, `out_of_range`, `missing_file`, `unreadable_file`, `line_mismatch`, or `missing_span`, and exits 0 (all resolve) / 1 (drift found) / 2 (bad input). Read-only; does not rewrite the ledger.
+- Added 5 regression tests (`tests/test_ledger_check.py`), covering clean resolution, edited source text, deleted source, relative-path `--root`, and CLI exit codes. Test count: 93 → 98.
+
 ## 0.2.0 — 2026-12-05
 
 - `init --baseline` now accepts a PDF: the baseline is read through the column-aware reading-order extractor, so the approved artwork itself can be the ledger's baseline. Spans of PDF-backed claims are offsets into the extracted, normalised text (`tests/test_pdf_init.py`, skipped without pymupdf).

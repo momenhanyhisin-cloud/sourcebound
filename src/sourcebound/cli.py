@@ -166,6 +166,34 @@ def cmd_receipt(args) -> int:
     return EXIT_OK
 
 
+
+
+def cmd_ledger_check(args) -> int:
+    try:
+        data = ledger_mod.load(args.ledger)
+    except (OSError, ValueError) as exc:
+        return _fail(str(exc))
+    result = ledger_mod.check_spans(data, root=args.root)
+    out = {
+        "ledger": args.ledger,
+        "root": args.root or ".",
+        **result,
+    }
+    if args.json:
+        Path(args.json).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"ledger check: {result['checked']} span(s) checked, "
+          f"{len(result['issues'])} issue(s)")
+    for issue in result["issues"][:20]:
+        print(f"  [{issue['kind']}] {issue['id']}: {issue['detail']}")
+    if len(result["issues"]) > 20:
+        print(f"  ... and {len(result['issues']) - 20} more")
+    if result["ok"]:
+        print("SPANS OK")
+        return EXIT_OK
+    print("SPANS DRIFTED")
+    return EXIT_VIOLATION
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="sourcebound",
@@ -209,6 +237,14 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--out", required=True)
     m.add_argument("--dpi", type=int, default=40)
     m.set_defaults(func=cmd_measure)
+
+    lg = sub.add_parser("ledger", help="ledger maintenance commands")
+    lsub = lg.add_subparsers(dest="ledger_cmd", required=True)
+    lc = lsub.add_parser("check", help="re-read every recorded span and report drift")
+    lc.add_argument("--ledger", required=True)
+    lc.add_argument("--root", help="directory for relative source paths (default: cwd)")
+    lc.add_argument("--json", help="write machine-readable result JSON")
+    lc.set_defaults(func=cmd_ledger_check)
 
     r = sub.add_parser("receipt", help="write an HTML provenance receipt")
     r.add_argument("--ledger", required=True)
