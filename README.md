@@ -114,6 +114,14 @@ boundary, and how the record maps onto the R-A1–R-A5 proposals — is in
 [`docs/agent-tool-trace.md`](docs/agent-tool-trace.md). It is a proposal, not an
 implemented rule pack.
 
+A note on **construct provenance and annotation audit** — a second provenance chain from construct definition through dimensions, codebook, annotators, classifier, aggregation and downstream use, with draft ledger fields S-CP1–S-CP6 for AAI and PEF — is in
+[`docs/construct-provenance-and-annotation-audit.md`](docs/construct-provenance-and-annotation-audit.md).
+It is a design note, not an implemented rule pack.
+
+A note on **a debiasing ledger and validation-sample provenance** — what a record must carry when an LLM-derived regressor is debiased with a small validation sample, including the model version, prompt, split rule, bootstrap scheme, coverage and unresolved limits, with a draft record shape S-DL1–S-DL5 — is in
+[`docs/debiasing-ledger-and-validation-sample-provenance.md`](docs/debiasing-ledger-and-validation-sample-provenance.md).
+It is a draft record shape, not an implemented rule pack.
+
 ## Honest limits
 
 - Token comparison is lexical. Reordering a clause or swapping a synonym pair for another is caught; a paraphrase that keeps every word is not a thing.
