@@ -94,6 +94,13 @@ A second proposal, **discourse provenance** (M7–M12), adds the discourse layer
 
 A third proposal, **agent provenance** (R-A1–R-A5), separates tool observations from model claims and memory writes, and adds a no-bare-completion rule for statements that an action was performed. See [`docs/agent-provenance.md`](docs/agent-provenance.md). It is a proposal only.
 
+A design note on **direction of drift** — why grammaticalisation supplies a
+one-way prior for claim migration, why that prior is usable as a severity weight
+but not as a decision rule, and a proposed M13 for scope reanalysis (a deleted
+restrictor that token comparison cannot see) — is in
+[`docs/grammaticalization-direction.md`](docs/grammaticalization-direction.md).
+It is a proposal, not an implemented rule pack.
+
 ## Honest limits
 
 - Token comparison is lexical. Reordering a clause or swapping a synonym pair for another is caught; a paraphrase that keeps every word is not a thing.
