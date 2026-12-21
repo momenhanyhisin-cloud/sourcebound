@@ -155,7 +155,6 @@ def map_sentence(sentence: str, ledger: dict) -> list[str]:
             hits.append(claim["id"])
     return hits
 
-
 def check_spans(data: dict, root: str | Path | None = None) -> dict:
     """Re-read every recorded span and report any that no longer resolves.
 
@@ -179,6 +178,13 @@ def check_spans(data: dict, root: str | Path | None = None) -> dict:
         cid = claim.get("id", "?")
         span = claim.get("source_span")
         status = claim.get("status")
+        if span is not None and not isinstance(span, dict):
+            issues.append({
+                "id": cid,
+                "kind": "bad_span",
+                "detail": f"source_span is {type(span).__name__}, not an object",
+            })
+            continue
         if not span:
             if status == "verified":
                 issues.append({
@@ -243,12 +249,23 @@ def check_spans(data: dict, root: str | Path | None = None) -> dict:
             })
             continue
         recorded_line = span.get("line")
-        if recorded_line is not None and int(recorded_line) != textutil.line_of(norm, start):
-            issues.append({
-                "id": cid,
-                "kind": "line_mismatch",
-                "detail": f"recorded line {recorded_line}, now {textutil.line_of(norm, start)}",
-            })
+        if recorded_line is not None:
+            try:
+                recorded_line_int = int(recorded_line)
+            except (TypeError, ValueError):
+                issues.append({
+                    "id": cid,
+                    "kind": "bad_span",
+                    "detail": f"non-integer line in {file_ref}: {recorded_line!r}",
+                })
+                continue
+            current_line = textutil.line_of(norm, start)
+            if recorded_line_int != current_line:
+                issues.append({
+                    "id": cid,
+                    "kind": "line_mismatch",
+                    "detail": f"recorded line {recorded_line}, now {current_line}",
+                })
 
     return {
         "checked": checked,

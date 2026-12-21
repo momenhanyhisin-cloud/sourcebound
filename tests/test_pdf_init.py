@@ -55,6 +55,14 @@ class PdfBaselineTests(unittest.TestCase):
             span = claim["source_span"]
             self.assertEqual(norm[span["start"] : span["end"]], claim["text"])
 
+    def test_ledger_check_rechecks_pdf_spans(self):
+        from sourcebound import ledger as ledger_mod
+
+        data = ledger_mod.build(str(self.pdf), [])
+        result = ledger_mod.check_spans(data)
+        self.assertTrue(result["ok"], result["issues"][:3])
+        self.assertGreater(result["checked"], 30)
+
     def test_cli_init_accepts_a_pdf(self):
         from sourcebound import cli
 
