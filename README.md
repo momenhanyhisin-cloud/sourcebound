@@ -101,7 +101,10 @@ one-way prior for claim migration, why that prior is usable as a severity weight
 but not as a decision rule, and a proposed M13 for scope reanalysis (a deleted
 restrictor that token comparison cannot see) — is in
 [`docs/grammaticalization-direction.md`](docs/grammaticalization-direction.md).
-It is a proposal, not an implemented rule pack.
+It is a proposal, not an implemented rule pack. Checked against the 2025 fifth
+edition of *语言学纲要* on 2026-12-22: the two mechanisms (reanalysis and
+analogy) and the four-stage chain are source text; the M13 rule remains a
+proposal (K162–K655).
 
 A design note on **aggregation as a provenance problem** — a proposed R20 for
 checking that a total and its parts in the ledger add up, why top-down rewriting
@@ -123,6 +126,8 @@ It is a design note, not an implemented rule pack.
 A note on **a debiasing ledger and validation-sample provenance** — what a record must carry when an LLM-derived regressor is debiased with a small validation sample, including the model version, prompt, split rule, bootstrap scheme, coverage and unresolved limits, with a draft record shape S-DL1–S-DL5 — is in
 [`docs/debiasing-ledger-and-validation-sample-provenance.md`](docs/debiasing-ledger-and-validation-sample-provenance.md).
 It is a draft record shape, not an implemented rule pack.
+
+A numeric provenance checklist — why a value must carry its domain, discretization, solver/tolerance, mode/version, uncertainty and premises, and why an under-specified number is *insufficiently specified* rather than *false* — is in [`docs/reproducibility-and-discretization.md`](docs/reproducibility-and-discretization.md). It proposes ledger fields P-N1–P-N6 and adds no rule.
 
 ## Honest limits
 
