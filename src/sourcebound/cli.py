@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from . import dual, ledger as ledger_mod, linter, measure as measure_mod, placeholder, receipt, textutil
+from . import dual, ledger as ledger_mod, linter, measure as measure_mod, numeric as numeric_mod, placeholder, receipt, textutil
 from . import rules_builtin as rb
 
 EXIT_OK = 0
@@ -194,6 +194,17 @@ def cmd_ledger_check(args) -> int:
     return EXIT_VIOLATION
 
 
+def cmd_numeric(args) -> int:
+    try:
+        report = numeric_mod.audit_files(args.text, args.records, strict=args.strict)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        return _fail(str(exc))
+    print(numeric_mod.render(report))
+    if args.json:
+        Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return EXIT_OK if report["ok"] else EXIT_VIOLATION
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="sourcebound",
@@ -245,6 +256,13 @@ def build_parser() -> argparse.ArgumentParser:
     lc.add_argument("--root", help="directory for relative source paths (default: cwd)")
     lc.add_argument("--json", help="write machine-readable result JSON")
     lc.set_defaults(func=cmd_ledger_check)
+
+    n = sub.add_parser("numeric", help="audit numeric provenance records P-N1–P-N6")
+    n.add_argument("--text", required=True, help="deliverable text (UTF-8)")
+    n.add_argument("--records", required=True, help="numeric provenance records JSON")
+    n.add_argument("--strict", action="store_true", help="require every number in the text to be claimed or allowed")
+    n.add_argument("--json", help="write machine-readable result JSON")
+    n.set_defaults(func=cmd_numeric)
 
     r = sub.add_parser("receipt", help="write an HTML provenance receipt")
     r.add_argument("--ledger", required=True)

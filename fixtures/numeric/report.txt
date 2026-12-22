@@ -1,0 +1,1 @@
+The BF16 training run for the 7B model uses about 84 GB of model state; this excludes activations and workspace.

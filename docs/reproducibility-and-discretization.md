@@ -52,7 +52,7 @@ the finite-element error statements require a regular mesh (K677, K683).
 
 ## 4. Proposed ledger fields (P-N1–P-N6)
 
-These are proposal fields for the source ledger, not implemented rules:
+These are the fields now enforced by the `sourcebound numeric` gate (section 6):
 
 - **P-N1 Domain and unit** — what the number counts, in what unit, over what
   population or domain.
@@ -74,8 +74,28 @@ pass as established.
 
 ## 5. What this changes in this repository
 
-Nothing in the rule engine or fixtures changes. The note gives reviewers a
-fixed list of questions for any numeric sentence that enters the ledger, and
+The rule engine is unchanged; the gate is an opt-in subcommand. The note gives
+reviewers a fixed list of questions for any numeric sentence that enters the ledger, and
 it records two source-text defects worth remembering: the missing aperiodicity
 condition (K664–K665) and the unimplemented numerical-relativity algorithm
 (K685).
+
+## 6. Implemented: `sourcebound numeric`
+
+The P-N1–P-N6 proposal is now an executable gate in `src/sourcebound/numeric.py`
+and the CLI subcommand `sourcebound numeric`:
+
+```bash
+PYTHONPATH=src python3 -m sourcebound numeric \
+  --text fixtures/numeric/report.txt \
+  --records fixtures/numeric/records.json --strict
+```
+
+The records file has one entry per numeric claim with `quote`, `value`, and the
+six fields `domain_unit`, `discretization`, `solver_tolerance`, `mode_version`,
+`uncertainty`, `premises`. The gate reports missing fields (by P-N code), a
+quote that does not occur in the text, and — with `--strict` — numbers in the
+text that are neither covered by a quote nor listed in `allow_unclaimed`.
+Exit code 0 means every record is complete; 1 means incomplete; 2 means bad
+input. It does not verify that the number is true. The fixture lives in
+`fixtures/numeric/` and the tests in `tests/test_numeric.py`.

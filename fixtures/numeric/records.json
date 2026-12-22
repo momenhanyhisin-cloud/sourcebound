@@ -1,0 +1,16 @@
+{
+  "claims": [
+    {
+      "id": "N1",
+      "quote": "7B model uses about 84 GB of model state",
+      "value": "84 GB",
+      "domain_unit": "bytes per model; model state only",
+      "discretization": "n/a (formula: 12 bytes per parameter)",
+      "solver_tolerance": "n/a",
+      "mode_version": "BF16 parameters and gradients, FP32 first and second moments",
+      "uncertainty": "none reported (arithmetic estimate)",
+      "premises": "excludes activations, runtime workspace and allocator reserve"
+    }
+  ],
+  "allow_unclaimed": ["7B"]
+}

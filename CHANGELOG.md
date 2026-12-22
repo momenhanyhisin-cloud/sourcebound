@@ -2,6 +2,7 @@
 
 ## Unreleased — 2026-12-22
 
+- Added `sourcebound numeric --text FILE --records JSON [--strict] [--json OUT]`: implements P-N1–P-N6 for numeric claims (six required provenance fields, quote occurrence, optional strict number coverage with `allow_unclaimed`). Added `src/sourcebound/numeric.py`, `fixtures/numeric/`, and 6 tests (`tests/test_numeric.py`); test count: 101 → 107.
 - Added `sourcebound ledger check --ledger ledger.json [--root DIR] [--json OUT]`: re-reads every recorded span through the same text/PDF extractor used by `init`, reports `text_mismatch`, `out_of_range`, `missing_file`, `unreadable_file`, `line_mismatch`, or `missing_span`, and exits 0 (all resolve) / 1 (drift found) / 2 (bad input). Read-only; does not rewrite the ledger.
 - Added 7 regression tests (`tests/test_ledger_check.py`): clean resolution, edited source text, deleted source, relative-path `--root`, CLI exit codes, every drift kind (missing/unreadable/bad/out-of-range/mismatch), and JSON output/bad input.
 - `ledger check` now reports a non-integer `line` or non-object `source_span` as `bad_span` instead of raising; added a PDF-backed span re-check test in `tests/test_pdf_init.py`. Test count: 93 → 101.
