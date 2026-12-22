@@ -1,141 +1,81 @@
 # Direction of drift: what grammaticalisation lets a linter assume, and what it forbids
 
 Status: design note and one proposed rule (M13). No rule pack changes, no new
-number. It adds a direction prior to `claim-migration` and a boundary reanalysis
-rule that token comparison cannot see.
+number. Adds a direction prior to `claim-migration` and a boundary rule that
+token comparison cannot see.
 
-Source: a third-party exam-revision outline of the *Lìlùnxué Gāngyào* system
-(Yè Fèishēng and Xú Tōngqiāng), 3 pp., annotated by hand and exported from a BOOX
-device. Not the textbook. Terms are named, not quoted; claims about them are
-`[transcribed]` with weak evidence strength and are not collated against the
-original page. The mapping to sourcebound is `[inference]`.
+Source (verified 2026-12-22): Yè Fèishēng and Xú Tōngqiāng, *Lìlùnxué Gāngyào*,
+5th ed. (Peking University Press, 2025), PDF pp. 269–276 (print pp. 247–254).
+The earlier version relied on a 3-page exam outline; the linguistic claims below
+are now `[verified]`, the mapping to sourcebound remains `[inference]`.
 
-## 1. Two mechanisms, one of them directional
+## 1. Two mechanisms, one directional phenomenon
 
-The outline gives three mechanisms of language change: **analogy**, **structural
-reanalysis**, and **grammaticalisation**. Only the third is claimed to be
-directional, and the direction is stated as a chain:
+The fifth edition's section "语法演变的机制" has **two** mechanisms: **reanalysis**
+(重新分析) and **analogy** (类推). Grammaticalisation is treated separately as a
+common **phenomenon** (语法化：语法形式和语法范畴的产生), not a third mechanism.
 
-```
-content word  →  grammatical word  →  clitic  →  inflection
-```
+Its chain is `实词 → 语法词（虚词）→ 附着成分 → 屈折词缀` (content word →
+grammatical word → clitic → inflection). Left is more lexical, right more
+grammatical; change runs left to right, **unidirectionality** (单向性): meaning
+concrete → abstract, combination free → bound/obligatory, phonology full →
+reduced/lost. The textbook notes Chinese mostly stops at function words and
+rarely reaches inflectional affixes.
 
-The criterion at each step is loss of independent syntactic position and loss of
-lexical meaning. In the standard formulation the chain runs one way; the reverse
-(degrammaticalisation) exists but is rare and contested.
-
-`docs/claim-migration.md` already lists hedge loss and causal upgrade as
-migration phenomena. What it does not have is a stated expectation about which
-direction is common. That is what the chain supplies — a **prior**, not a law.
+`docs/claim-migration.md` lists hedge loss and causal upgrade. The chain supplies
+a stated expectation about which direction is common — a **prior**, not a law.
 
 ## 2. The prior, stated so it can fail
 
-If weakening during summary and rewriting runs in the same direction as
-grammaticalisation (content → function, strong → weak), then:
+If summary and rewriting weaken in the same direction (content → function,
+strong → weak), forward drift (strong assertion → hedged, sourced number →
+unsourced) should be common and reverse drift (hedge → strong or causal) rarer.
+Measure the ratio on pairs of an approved baseline and a derived summary; if
+reverse drift is not rare, the prior fails.
 
-- **Forward drift** — a strong assertion becomes hedged, a sourced number becomes
-  unsourced — should be common.
-- **Reverse drift** — a hedge becomes a strong assertion, a hedge becomes a
-  causal claim — should be rarer.
+- **As a severity weight** it is usable now: reverse drift is more likely an
+  authored change than a compression artefact, so the same rule id can carry a
+  higher severity when reversed.
+- **As a decision rule** it is not usable: absence of evidence for
+  degrammaticalisation is not evidence of absence, and a later, more definite
+  source could explain the shift. A linter reporting "reverse drift, therefore
+  wrong" would be wrong about the text and the linguistics.
 
-This is testable on material sourcebound already handles: pairs of an approved
-baseline and a derived summary. Measure the ratio of forward to reverse drifts.
-If reverse drift is not rare, the prior fails and must not be used.
+## 3. Structural reanalysis and M13
 
-Two things follow for the linter, and they are different in kind.
+The textbook defines **reanalysis** as: external form (word order, morphology)
+stays the same while the construction gets a new underlying structure and
+semantic interpretation — "old bottle, new wine". Its example: the string
+`把 + NP + VP` stays, but *把* is reanalysed from verb to preposition and the
+construction from serial-verb to adverbial-modifier. **Analogy** regularises
+irregular forms toward a pattern (English *swell* → *swelled*), changing forms
+not structure.
 
-**As a severity weight, the prior is usable now.** If reverse drift is rarer, then
-when it does occur it is more likely to be an authored change than a compression
-artefact. The same rule id should therefore carry a higher severity when the
-direction is reverse. This is a one-line change to a severity field, and it is
-reversible by editing the pack.
+Provenance analogue (not strict reanalysis — the surface changes):
 
-**As a decision rule, the prior is not usable.** Absence of evidence for
-degrammaticalisation is not evidence of absence, and a claim that moved from a
-weak form to a strong one might simply be quoting a later, more definite version
-of the same finding. A linter that reports \"this is reverse drift, therefore the
-derived text is wrong\" would be wrong about the text and wrong about the
-linguistics.
+> Baseline: "On the 105-paper arXiv set, method A's recall exceeded method B's."
+> Derived: "Method A's recall exceeded method B's."
 
-The distinction is the same one `DESIGN.md` makes about rules being data: the
-pack can encode an expectation, the code must not pretend the expectation is a
-finding.
+A **scope** is deleted; the claim goes from conditional to unconditional.
+Token comparison reports a three-word deletion but not that what is asserted
+changed. **Proposed M13**: if main predicates match and the source has a
+restrictor (在……上／中、对于、就……而言、当……时 / on/in/among…, for…, in the
+case of…, when…, as measured by…) absent from the derived sentence, raise M13.
+Fail closed if the predicate cannot be matched; quote both sentences. Severity
+higher when a number is published without its population. M13 is unimplemented;
+false positives include a scope legitimately supplied by surrounding text.
 
-## 3. Structural reanalysis: a rule token comparison cannot reach
+## 4. Not claimed
 
-The second mechanism is the more useful one for this repository, and it is a gap
-in M7–M12.
+- Not claimed that the direction prior holds; the measurement comes first.
+- Not claimed that 把-reanalysis and scope loss share a mechanism; they are
+  analogous, which is enough for a proposal.
+- Not claimed that M13 catches paraphrase ("the comparison used 105 papers; A's
+  recall was higher").
+- Not claimed that unidirectionality is exceptionless in all languages; it is
+  the textbook's property of grammaticalisation, and a working prior.
 
-**Reanalysis** is the same string of forms being re-cut with new boundaries. The
-standard example: *把* moves from a verb of holding to a disposal preposition, and
-what changes is not only its word class but the boundary of the object that
-follows it. Analogy changes forms toward a pattern; reanalysis changes where the
-seams are.
+## Connects
 
-The provenance analogue is exact and currently invisible:
-
-> Baseline: *\"On the 105-paper arXiv set, method A's recall exceeded method B's.\"*
-> Derived:  *\"Method A's recall exceeded method B's.\"*
-
-Every word survives. Token multisets differ by three words, which `verify` will
-report as a difference, and a reader comparing the two sentences will see a
-deletion. What actually happened is that a **scope** was deleted: the claim went
-from conditional to unconditional. That is not a wording change, it is a change
-of what the sentence asserts, and no current rule tests for it.
-
-### Proposed M13: scope reanalysis
-
-Detect the case where a restricting expression is present in the source and
-absent in the derived sentence, while the derived sentence's main predicate is
-unchanged.
-
-| element | Chinese cues | English cues |
-| --- | --- | --- |
-| scope restrictor | 在……上／中、对于、就……而言、当……时、就……来说 | on/in/among…, for…, in the case of…, when…, as measured by… |
-
-Procedure:
-
-1. Locate the main predicate of both sentences (reuse the existing claim
-   segmentation).
-2. If the predicates match and the source carries a restrictor that the derived
-   sentence lacks, raise M13.
-3. Severity depends on whether the derived text is published where the scope
-   mattered: a number reported without its population is a hard error, the same
-   number without a study-year qualifier is a warning.
-
-Two properties this rule needs, and both are learnable from the existing code:
-
-- **The rule must fail closed on parser doubt.** If the main predicate cannot be
-  matched, do not raise. An unmatched predicate is not evidence of a missing
-  scope.
-- **The report must quote both sentences.** M13's finding is about a difference
-  in boundaries, which cannot be argued from counts. It has to be shown.
-
-M13 is a proposal. It is not implemented, no fixtures exist, and its false
-positive rate is unknown — the obvious false positives are sentences that
-legitimately dropped a scope because the surrounding text supplies it. That case
-is why the rule needs a document-level check before it can be more than a warning.
-
-## 4. What this note does not claim
-
-- It does not claim the direction prior holds. It states what would falsify it
-  and asks for the measurement before the weight is tuned.
-- It does not claim `把`-style reanalysis and quote-scope loss are the same thing.
-  They are structurally analogous, which is enough to propose a rule and not
-  enough to claim a shared mechanism.
-- It does not claim M13 catches paraphrase. A summary that rephrases the
-  restriction into another clause (\"the comparison used 105 papers; A's recall
-  was higher\") keeps every element and defeats a presence/absence test. That is
-  the same lexical wall `verify` already documents.
-- The source is a revision outline, not the textbook. Nothing here should be
-  cited from this repository as a statement about grammaticalisation theory.
-
-## 5. Where this connects
-
-- `docs/claim-migration.md` — hedge loss and causal upgrade; this note adds a
-  direction prior and a severity asymmetry.
-- `docs/discourse-provenance.md` — M7–M12; this note proposes M13 as the
-  boundary-level sibling of M8 (nucleus/satellite promotion).
-- `docs/verification_report.md` and `verify` — both compare tokens. Structural
-  reanalysis is the named case that token comparison provably cannot see, which
-  is worth one line in the limits section rather than a new claim.
+`docs/claim-migration.md`, `docs/discourse-provenance.md` (M7–M12), and
+`docs/verification_report.md` (token comparison limit).
