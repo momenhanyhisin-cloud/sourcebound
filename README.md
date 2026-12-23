@@ -133,6 +133,8 @@ A numeric provenance checklist — why a value must carry its domain, discretiza
 
 A design note on **sampling and model-run provenance** — what a stochastic or iterative run must record beyond the numeric ledger: seeds, initial states, proposal scales, chain and warm-up settings, restarts, fold assignment and preprocessing scope — is in [`docs/sampling-and-model-run-provenance.md`](docs/sampling-and-model-run-provenance.md). It is a proposal only and does not change `sourcebound numeric`.
 
+A checklist on **training-run, numerics and evaluation provenance** — which data, seed, checkpoint state, precision, memory-saving path and evaluation mode must travel with a model number, and why a reward model or offline log is not an independent evaluation — is in [`docs/training-numerics-and-evaluation-provenance.md`](docs/training-numerics-and-evaluation-provenance.md). It proposes S-TR1–S-TR6 and changes no rule or test.
+
 ## Honest limits
 
 - Token comparison is lexical. Reordering a clause or swapping a synonym pair for another is caught; a paraphrase that keeps every word is not a thing.
