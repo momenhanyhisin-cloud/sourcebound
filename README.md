@@ -11,7 +11,7 @@ It was built for one real job: an academic conference poster whose author had 19
 ```
 $ sourcebound lint --text poster.txt --ledger ledger.json --rules rules/ailem2027.json \
                    --layout layout_a0.json --placeholders placeholders.json
-**Result: PASS** — 0 error(s), 2 warning(s), 21 rule(s) executed.
+**Result: PASS** — 0 error(s), 2 warning(s), 23 rule(s) executed.
 ```
 
 ## What it does
@@ -130,6 +130,8 @@ A note on **a debiasing ledger and validation-sample provenance** — what a rec
 It is a draft record shape, not an implemented rule pack.
 
 A numeric provenance checklist — why a value must carry its domain, discretization, solver/tolerance, mode/version, uncertainty and premises, and why an under-specified number is *insufficiently specified* rather than *false* — is in [`docs/reproducibility-and-discretization.md`](docs/reproducibility-and-discretization.md). It defines ledger fields P-N1–P-N6, enforced by the opt-in `sourcebound numeric` subcommand (see `fixtures/numeric/`).
+
+A design note on **sampling and model-run provenance** — what a stochastic or iterative run must record beyond the numeric ledger: seeds, initial states, proposal scales, chain and warm-up settings, restarts, fold assignment and preprocessing scope — is in [`docs/sampling-and-model-run-provenance.md`](docs/sampling-and-model-run-provenance.md). It is a proposal only and does not change `sourcebound numeric`.
 
 ## Honest limits
 
