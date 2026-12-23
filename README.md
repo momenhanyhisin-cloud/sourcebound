@@ -11,7 +11,7 @@ It was built for one real job: an academic conference poster whose author had 19
 ```
 $ sourcebound lint --text poster.txt --ledger ledger.json --rules rules/ailem2027.json \
                    --layout layout_a0.json --placeholders placeholders.json
-**Result: PASS** — 0 error(s), 2 warning(s), 23 rule(s) executed.
+**Result: PASS** — 0 error(s), 2 warning(s), 21 rule(s) executed.
 ```
 
 ## What it does
