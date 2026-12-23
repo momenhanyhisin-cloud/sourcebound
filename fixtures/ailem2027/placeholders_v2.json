@@ -1,0 +1,48 @@
+{
+  "schema": "sourcebound/placeholders/1",
+  "artifact": "AILEM2027_Poster_XinJian_16x9_v2.pdf",
+  "placeholders": [
+    {
+      "id": "ph-qr-1",
+      "marker": "placeholder",
+      "owner_question": "Real link for QR 1 (notebook templates).",
+      "blocking": true,
+      "resolved": false
+    },
+    {
+      "id": "ph-qr-2",
+      "marker": "placeholder",
+      "owner_question": "Real link for QR 2 (90-minute lesson plan).",
+      "blocking": true,
+      "resolved": false
+    },
+    {
+      "id": "ph-qr-3",
+      "marker": "placeholder",
+      "owner_question": "Real link for QR 3 (abstract + contact).",
+      "blocking": true,
+      "resolved": false
+    },
+    {
+      "id": "ph-qr-4",
+      "marker": "placeholder",
+      "owner_question": "Demo backup: screenshots if the live demo fails.",
+      "blocking": false,
+      "resolved": false
+    },
+    {
+      "id": "ph-poster-no",
+      "marker": "____",
+      "owner_question": "Poster number, which the organisers assign after acceptance.",
+      "blocking": false,
+      "resolved": false
+    },
+    {
+      "id": "ph-fig-placeholder",
+      "marker": "replace with your own",
+      "owner_question": "Fig. 2 and Fig. 3 are schematic: replace with the author's own measured output and real audit-trail screenshot before print.",
+      "blocking": true,
+      "resolved": false
+    }
+  ]
+}
