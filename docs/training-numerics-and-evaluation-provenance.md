@@ -1,6 +1,6 @@
 # Training-run, numerics and evaluation provenance
 
-A checklist for sourcebound, 2026-12-23. It is grounded in *Dive into Deep Learning* (2nd ed., 2026), units K822–K933, and adds no rule or measured result. Existing rules, tests and the v0.2.0 release are unchanged.
+A checklist for sourcebound, 2026-12-23. It is grounded in *Dive into Deep Learning* (2nd ed., 2026), units K822–K934, and adds no rule or measured result. Existing rules, tests and the v0.2.0 release are unchanged.
 
 Sourcebound already records where a claim comes from. This note asks the same question for a model claim: which run, which data split, which precision, which evaluation mode produced the number? The note proposes S-TR1–S-TR6 as fields to record when a model result is cited.
 
@@ -14,11 +14,11 @@ Record the global seed, the data-loader worker seeds, the framework and CUDA ver
 
 ## S-TR3 — What is inside a checkpoint
 
-A checkpoint that stores only model weights cannot resume training or reproduce the exact batch order. A full training checkpoint also contains optimizer state (for Adam, two moment buffers), learning-rate scheduler state, random-number-generator state and the data step (D2L K837, K838; pp. 385, 348). `safetensors` stores tensors without executing arbitrary code, which is useful for distribution, but it does not carry optimizer or RNG state. A model card that cites a checkpoint should say which kind it is.
+A checkpoint that stores only model weights cannot resume training or reproduce the exact batch order. A full training checkpoint also contains optimizer state (for Adam, two moment buffers), learning-rate scheduler state, random-number-generator state and the data step (D2L K837, K934; pp. 385, 348). `safetensors` stores tensors without executing arbitrary code, which is useful for distribution, but it does not carry optimizer or RNG state. A model card that cites a checkpoint should say which kind it is.
 
 ## S-TR4 — Numerics and effective batch
 
-Record the numeric format of weights, activations and gradient accumulation (fp32, fp16, bf16, tf32), whether mixed precision used a loss scale, the micro-batch size, the accumulation steps and the effective batch. Loss scaling and precision changes alter which minimum is reached, not only speed (D2L K836; p. 376). A memory figure should state whether it counts parameters only, parameters plus gradients plus optimizer state, or activations as well: fp32 Adam needs at least 16 bytes per parameter for weights, gradients and two moments before any activation (K838; p. 348). An unexplained "fits on one GPU" is not a provenance record.
+Record the numeric format of weights, activations and gradient accumulation (fp32, fp16, bf16, tf32), whether mixed precision used a loss scale, the micro-batch size, the accumulation steps and the effective batch. Loss scaling and precision changes alter which minimum is reached, not only speed (D2L K836; p. 376). A memory figure should state whether it counts parameters only, parameters plus gradients plus optimizer state, or activations as well: fp32 Adam needs at least 16 bytes per parameter for weights, gradients and two moments before any activation (K934; p. 348). An unexplained "fits on one GPU" is not a provenance record.
 
 ## S-TR5 — Compute path and memory-saving changes
 
