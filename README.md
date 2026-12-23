@@ -92,6 +92,12 @@ Repositories that are not installed are reported as `absent` and never counted. 
 
 Two rules are deliberately weakened in that pack, and the pack says so: `severity_overrides` demotes R12 (the delivered artwork really does use a fourth grey, `#4A4A4A`, for 29% of its text) and R01w (66 of 77 claims currently trace only to the poster, because the abstract PDF has not arrived). A linter that hid those two facts by tuning thresholds would be worse than no linter.
 
+### Versioned packs: v1 and v2 of the same poster
+
+A pack is a snapshot of what a project forbade on one day. When the requirement moves, the pack has to move with it — and the move has to leave a mark. [`rules/ailem2027_v2.json`](rules/ailem2027_v2.json) is v1 plus an `amendments` array: five entries, each naming the rule, the old and new value, the reviewer comment that authorises it, and what would have to become true for it to be tightened again. Read a PASS from v2 together with its amendments, never instead of them.
+
+The v2 pack reports the revised artwork as PASS with 9 warnings. Four are font-floor deviations, and the pack deliberately does not hide them: the floors stay at the v1 values and A5 demotes the finding to a warning, so `33.0 / 14.6 / 9.9 / 7.1 pt` against `38 / 17 / 11 / 8.5 pt` is counted, reported and carried into the receipt. The same pack, pointed at a text with a banned quantifier, an unproven effect size, an unapproved citation and the evidence sentence deleted, returns 6 errors — the amendments changed wording and budgets, not the checks.
+
 A design note on **claim migration** — provenance when a claim moves from an abstract to a full text or a summary, including hedge loss and causal upgrade — is in [`docs/claim-migration.md`](docs/claim-migration.md). It is a proposal, not an implemented rule pack.
 
 A second proposal, **discourse provenance** (M7–M12), adds the discourse layer: attribution loss, nucleus/satellite promotion, argument reversal, implicit relation upgrade, entity-chain break, and time-anchor loss. See [`docs/discourse-provenance.md`](docs/discourse-provenance.md). It is also a proposal, not an implemented rule pack.
@@ -141,13 +147,14 @@ A checklist on **training-run, numerics and evaluation provenance** — which da
 - Word budgets are heuristic: `body_exclude_patterns` removes headers, footers, captions and `In[n]` labels before counting, and the pattern list is visible in the pack.
 - `measure` does not detect figures, tables or decorations; it reports page size, font histogram, colour usage and whitespace, and leaves the rest to the author on purpose.
 - The rule pack encodes one project's prohibitions. It is not a general style checker, and it should not be copied into another project without rewriting the parameters.
+- `R05` keys its citation allowlist by **year**. Approving one 2021 reference therefore approves any other 2021 reference; the pack records the three exact references in `amendments` so the check can be finished by eye.
 - Nothing here verifies that a claim is *true*, only that it is locatable and permitted. That distinction is the point.
 
 ## Layout
 
 ```
 src/sourcebound/    textutil · ledger · linter · rules_builtin · placeholder · dual · measure · receipt · numeric · cli · auditkit
-rules/              ailem2027.json (one project's prohibitions, as data) · starter.json (neutral starting pack)
+rules/              ailem2027.json + ailem2027_v2.json (one project's prohibitions, as data, with an amendment log) · starter.json (neutral starting pack)
 schemas/            ledger · rules · layout JSON Schema drafts
 fixtures/ailem2027/ approved artwork text, memo, layout specs, placeholder registry (the ledger is built, not committed)
 fixtures/starter/   synthetic minimal example for adopting the tool on a new project
