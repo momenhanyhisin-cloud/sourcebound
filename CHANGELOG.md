@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased — 2026-12-22
+## 0.2.1 — 2026-12-23
 
-- Added `sourcebound numeric --text FILE --records JSON [--strict] [--json OUT]`: implements P-N1–P-N6 for numeric claims (six required provenance fields, quote occurrence, optional strict number coverage with `allow_unclaimed`). Added `src/sourcebound/numeric.py`, `fixtures/numeric/`, and 6 tests (`tests/test_numeric.py`); test count: 101 → 107.
-- Added `sourcebound ledger check --ledger ledger.json [--root DIR] [--json OUT]`: re-reads every recorded span through the same text/PDF extractor used by `init`, reports `text_mismatch`, `out_of_range`, `missing_file`, `unreadable_file`, `line_mismatch`, or `missing_span`, and exits 0 (all resolve) / 1 (drift found) / 2 (bad input). Read-only; does not rewrite the ledger.
-- Added 7 regression tests (`tests/test_ledger_check.py`): clean resolution, edited source text, deleted source, relative-path `--root`, CLI exit codes, every drift kind (missing/unreadable/bad/out-of-range/mismatch), and JSON output/bad input.
-- `ledger check` now reports a non-integer `line` or non-object `source_span` as `bad_span` instead of raising; added a PDF-backed span re-check test in `tests/test_pdf_init.py`. Test count: 93 → 101.
+- **A rule pack can now be amended without being rewritten.** Added `rules/ailem2027_v2.json`: v1 plus an `amendments` array of five entries (A1–A5). Each entry names the rule, the old and the new value, the reviewer comment that authorises the change, why it was needed, and what would have to become true for it to be tightened again. Every loosening is visible in a diff; nothing is edited in place.
+- Added the v2 artwork as a fixture pair: `fixtures/ailem2027/v2_reading.txt` (reading-order text of the revised poster) and `fixtures/ailem2027/layout_16x9_v2.json` (font roles, colours and figure inventory measured from the delivered v2 PDF with `sourcebound measure`). Also `placeholders_v2.json`, which registers the fourth QR slot the revision introduced.
+- The v2 pack reports the v2 artwork as **PASS, 0 errors, 9 warnings**. Four of the warnings are font-floor deviations the pack refuses to hide: A5 demotes R10 to a warning while leaving the floors at their v1 values (38/17/11/8.5 pt), so the 33.0/14.6/9.9/7.1 pt measurement travels into the receipt instead of being designed away.
+- Integrity check for the amendments: re-running the v2 pack against a copy of the text with a banned quantifier, an unproven effect size, an unapproved citation and the evidence sentence deleted produces **6 errors** again (R01, R02, R02b, R03 x2, R05). The amendments moved wording and budgets; they did not switch checks off.
+- Documented a real limitation found while writing A2: `R05` keys its citation allowlist by *year*, so approving a 2021 reference also approves any other 2021 reference. The pack records the three exact references with DOIs so the check can be finished by eye.
+- Version bumped to 0.2.1. No tag or release was created from this environment; the Zenodo DOI still resolves to 0.2.0 until a new version is deposited.
 
 ## 0.2.0 — 2026-12-05
 

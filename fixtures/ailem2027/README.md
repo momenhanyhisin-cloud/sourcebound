@@ -28,3 +28,21 @@ PYTHONPATH=src python3 -m sourcebound init \
   --source fixtures/ailem2027/handover_memo.txt \
   --out fixtures/ailem2027/ledger.json
 ```
+
+### The revised poster (v2, 2026-12-23)
+
+`v2_reading.txt` is the reading-order text of the revised poster, `layout_16x9_v2.json` is what `measure` reported for it, and `placeholders_v2.json` registers the fourth QR slot the revision added. v2 is **not** a typo fix of v1: it adds a school-concept box, a discipline table and three references at the committee's request, so it needs its own baseline and its own pack.
+
+```bash
+PYTHONPATH=src python3 -m sourcebound init \
+  --baseline fixtures/ailem2027/v2_reading.txt \
+  --source fixtures/ailem2027/handover_memo.txt --out /tmp/ledger_v2.json
+
+PYTHONPATH=src python3 -m sourcebound lint \
+  --text fixtures/ailem2027/v2_reading.txt --ledger /tmp/ledger_v2.json \
+  --rules rules/ailem2027_v2.json \
+  --layout fixtures/ailem2027/layout_16x9_v2.json \
+  --placeholders fixtures/ailem2027/placeholders_v2.json
+```
+
+Expected: PASS with 9 warnings — 4 font-floor deviations (A5), 4 undeclared greys (R12), 1 traceability gap (R01w). The v1 files stay exactly as they were: the v1 pack must keep failing on v1's own terms, otherwise the two versions stop being comparable.

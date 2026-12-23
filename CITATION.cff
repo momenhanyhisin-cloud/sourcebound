@@ -8,8 +8,8 @@ authors:
     given-names: Xi
     orcid: "https://orcid.org/0009-0003-2131-501X"
     affiliation: "Zhengzhou University"
-version: 0.2.0
-date-released: "2026-12-07"
+version: 0.2.1
+date-released: "2026-12-23"
 license: MIT
 repository-code: "https://github.com/momenhanyhisin-cloud/sourcebound"
 doi: "10.5281/zenodo.24911930"
