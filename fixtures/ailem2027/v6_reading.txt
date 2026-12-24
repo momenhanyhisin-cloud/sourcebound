@@ -1,0 +1,107 @@
+AILEM 2027 Poster — Jin Xi (16:9, v6)
+AILEM 2027 — INTERNATIONAL CLOSING CONFERENCE Funded by the European Union Erasmus+ KA220-HED-D6888EC3
+Transparent AI in the LSP Classroom: A Student-Designed Wolfram Notebook Framework for Critical Sociolinguistic Analysis
+Making the black box visible in the LSP classroom.
+Jin Xi — Zhengzhou University · School of Physical Education, Department of Sports Tourism and Foreign Languages panditchirag296@gmail.com
+Teaching the Future: Artificial Intelligence Meets Language for Specific Purposes — Erasmus+ KA220-HED project closing international conference 13–14 May 2027 · Osijek, Croatia · Host: University of Osijek · FERIT
+Abstract ID 12 · Poster presentation · Online participation
+In[1] :=
+Background & Gap
+LSP students increasingly use commercial large language models to analyse text.
+01 The model’s processing of linguistic data cannot be audited.
+02 Social meaning may be simplified, mis-attributed or silently biased.
+03 Few classroom tools let a student check the steps.
+Columbia School grounding. Forms are signals: invariant meanings are evidence, the hearer infers the message, so lexical choice is a hypothesis about the referent, not a label (Diver 1995).
+Positioned in critical AI literacy (Bender et al. 2021) and data-driven learning in LSP (Boulton & Cobb 2017). Inspiration, not grounding: Oxford–United Nations online course on AI, Law and Justice.
+In[2] :=
+Framework Overview
+Corpus → Module 1 → Feature plots
+LLM summary → Module 2 → Divergence report
+Notebook → Module 3 → Shareable audit trail
+M1 M2 M3
+Black box Transparent notebook
+Commercial chatbot: answer only, process hidden Every step inspectable, re-runnable, shareable
+Fig. 1 Transparency spectrum: positioning of the three modules.
+In[3] :=
+LSP Transfer — Discipline Texts
+The legal column is a real count; the other two are teaching prompts, not measured corpora.
+Feature
+Legal mini-corpus: 168 words
+Medical prompt
+Engineering prompt
+Lexical density
+0.458 proxy 77 lexical candidates / 168 tokens¹
+technical nominals
+nominalisation rate
+Register markers
+shall 2 · must 1 · may 1 2.381 deontic markers / 100 words
+evidential verbs: indicates / suggests
+agentless passive
+Qualification / hedging
+where necessary 1 · insofar as 1 · subject to 1 1.786 qualifiers / 100 words
+“consistent with”, “likely”
+“approximately”, tolerances
+Table 2 One public legal mini-corpus: GDPR Art. 5(1)(a), (d), (e) and 5(2), EUR-Lex CELEX 02016R0679, accessed 2026-12-24. The excerpt, the word list and the code are published; run them and check these figures. ¹A closed-class proxy, not a validated POS count. Medical and engineering cells are teaching prompts.
+In[4] :=
+Module 1 — Text Feature Extraction
+The notebook counts lexical density , register markers and code-switching indices . Each count is a rule you can read.
+COUNT LOGIC — LEGAL MINI-CORPUS
+Illustrative snippet - full notebook shared as downloadable template
+countMarker[s_] := Length[StringCases[legalText, RegularExpression["(?i)\\b" <> s <> "\\b"]]] BarChart[Values[Join[deontic, qualifiers]]]
+The notebook keeps the patterns and the closed-class list. Other texts run the same cells.
+shall 2 must 1 may 1 where nec. 1 insofar as 1 subject to 1
+Fig. 2 Marker counts for the 168-word GDPR mini-corpus: shall 2, must 1, may 1; qualifiers 3.
+A browser and the free Wolfram Cloud plan suffice; free-tier limits apply.
+In[5] :=
+Module 2 — LLM vs. Human Annotation
+Students contrast an LLM summary with their own annotation and record divergences.
+Dimension
+LLM summary
+Human annotation
+Over-simplification
+variation compressed
+variation retained
+Social meaning
+attribution may be missing
+situated in context
+Unstated bias
+left implicit
+named by the learner
+Table 1 Coding rubric for Module 2. The rows name comparison categories; they are not observed pilot counts or LLM outputs.
+The learner, not the model, decides what counts as evidence.
+In[6] :=
+Module 3 — Audit Trail
+The notebook keeps every step, so a classmate can rerun it.
+Input corpus and parameters recorded
+Code each cell kept beside its output
+Note learner commentary attached
+Share notebook exported for reuse
+Fig. 3 Schematic audit-trail structure.
+Worked audit record Input: Art. 5 excerpt, 168 tokens Output: LD proxy 0.458; modals 4 (2.381/100); qualifiers 3 (1.786/100) Boundary: teaching proxy, not a validated count; source stored.
+Rule pack github.com/momenhanyhisin-cloud/sourcebound v0.2.2
+Notebooks notebooks/ailem2027 free to run
+A chatbot gives you an answer, not this record.
+In[7] :=
+Pilot Observations
+PRELIMINARY
+Setting. Self-reported notes from the author’s study group, compared informally with peers using chatbots only. Groups not randomised.
+Observation. Notebook users wrote more about register variation. Chatbot-only notes tied conclusions less often to context.
+Evidence boundary: preliminary and self-reported, not a controlled study — no inferential statistics, no effect size. Planned evaluation: pre/post task, inter-rater agreement, n.
+In[8] :=
+Classroom Application
+90 MINUTES
+0–15
+Teacher demonstrates Module 1
+15–40
+Groups run the Module 2 comparison
+40–65
+Groups discuss model bias
+65–90
+Share notebooks, write reflections
+Fig. 4 90-minute classroom timeline — adaptable to undergraduate sociolinguistics or ESP courses, and to discipline texts above.
+A notebook students can check teaches the language content and responsible AI use — with no institutional software purchase required.
+Keywords: LSP pedagogy · computational thinking · Wolfram Notebook · LLM transparency · sociolinguistic annotation · AI ethics
+References. Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots. FAccT ’21 , 610–623. · Boulton, A., & Cobb, T. (2017). Corpus use in language learning: a meta-analysis. Language Learning 67(2), 348–393. · Diver, W. (1995). Theory. In Contini-Morava & Goldberg (eds.), Meaning as Explanation , 43–114. Berlin: Mouton de Gruyter.
+Materials: three runnable notebooks, the 90-minute lesson plan and the audit record: github.com/momenhanyhisin-cloud/sourcebound/tree/main/notebooks/ailem2027 . Questions: panditchirag296@gmail.com.
+Project ID KA220-HED-D6888EC3 / Funded by the European Union.
+Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the granting authority. Neither the European Union nor the granting authority can be held responsible for them.

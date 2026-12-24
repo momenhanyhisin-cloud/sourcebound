@@ -1,0 +1,6 @@
+{
+  "schema": "sourcebound/placeholders/1",
+  "artifact": "AILEM2027_Poster_JinXi_16x9_v6_20261224.pdf",
+  "note": "No open gaps. v2 registered four QR placeholders and a poster-number blank. The four links are now real (two QR codes, one published URL, one contact address). The poster-number blank was removed rather than filled: the committee's review form carries 'Abstract ID 12', which is an abstract identifier, not a poster number, and no poster number has been issued. The poster prints Abstract ID 12 only.",
+  "placeholders": []
+}
