@@ -188,6 +188,89 @@ class V6NegativeControls(unittest.TestCase):
         self.assertEqual(report.exit_code(), 1)
 
 
+class GeometryOnlyRevisionTests(unittest.TestCase):
+    """v6.1 balances the three columns. It must not change type, colour or prose."""
+
+    LAYOUT_V61 = support.FIXTURES / "layout_16x9_v6_1.json"
+    PLACEHOLDERS_V61 = support.FIXTURES / "placeholders_v6_1.json"
+
+    def setUp(self):
+        self.v6 = json.loads(LAYOUT_V6.read_text(encoding="utf-8"))
+        self.v61 = json.loads(self.LAYOUT_V61.read_text(encoding="utf-8"))
+        self.pack = linter.load_pack(PACK_V3)
+
+    def run_v61(self, text: str) -> linter.Report:
+        led = ledger_mod.build(
+            str(support.FIXTURES / "v6_1_reading.txt"),
+            [str(support.FIXTURES / "handover_memo.txt")],
+        )
+        ctx = rb.Context(
+            text=text,
+            path="v6_1.txt",
+            ledger=led,
+            config=self.pack,
+            layout=self.v61,
+            placeholders=placeholder.load_registry(self.PLACEHOLDERS_V61),
+        )
+        return linter.run(ctx, self.pack)
+
+    def test_v61_passes_under_the_unchanged_pack(self):
+        report = self.run_v61(support.reading("v6_1_reading.txt"))
+        self.assertEqual(report.exit_code(), 0)
+        self.assertEqual(len(report.errors), 0)
+        self.assertEqual(len(report.warnings), 10)
+        words = rb.body_word_count(
+            support.reading("v6_1_reading.txt"),
+            self.pack["layout"]["body_exclude_patterns"],
+        )
+        self.assertEqual(words, 644)
+
+    def test_v61_release_gate_opens(self):
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            led = Path(tmp) / "ledger.json"
+            led.write_text(json.dumps(ledger_mod.build(
+                str(support.FIXTURES / "v6_1_reading.txt"),
+                [str(support.FIXTURES / "handover_memo.txt")],
+            )), encoding="utf-8")
+            code = cli.main([
+                "release",
+                "--text", str(support.FIXTURES / "v6_1_reading.txt"),
+                "--ledger", str(led),
+                "--rules", str(PACK_V3),
+                "--layout", str(self.LAYOUT_V61),
+                "--placeholders", str(self.PLACEHOLDERS_V61),
+            ])
+            self.assertEqual(code, 0)
+
+    def test_type_and_palette_are_untouched(self):
+        self.assertEqual(self.v6["font_sizes_pt"], self.v61["font_sizes_pt"])
+        self.assertEqual(self.v6["colours_by_usage"], self.v61["colours_by_usage"])
+        self.assertEqual(self.v6["colours"], self.v61["colours"])
+        self.assertEqual(self.v6["fonts"], self.v61["fonts"])
+        self.assertEqual(self.v6["page"], self.v61["page"])
+
+    def test_only_the_document_title_differs_in_the_reading(self):
+        a = support.reading("v6_reading.txt").split("\n")
+        b = support.reading("v6_1_reading.txt").split("\n")
+        self.assertEqual(len(a), len(b))
+        diff = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
+        self.assertEqual(diff, [0], "only the HTML <title> line may differ")
+        self.assertIn("v6.1", b[0])
+
+    def test_columns_are_balanced(self):
+        bal = self.v61["column_balance"]
+        self.assertLessEqual(bal["spread_mm"], 1.0)
+        self.assertGreater(bal["v6_spread_mm"], 50.0)
+        self.assertEqual(len(bal["card_bottoms_mm"]), 3)
+
+    def test_whitespace_still_above_the_floor(self):
+        floor = self.pack["layout"]["count_limits"]["whitespace_min"]
+        self.assertGreaterEqual(self.v61["whitespace_ratio"], floor)
+
+
 class PublishedNotebookTests(unittest.TestCase):
     """Structural checks only: the kernel run is recorded in VERIFICATION.md."""
 

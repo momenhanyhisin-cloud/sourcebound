@@ -95,10 +95,11 @@ jobs:
           path: "*.md"
 
   submission-candidate:
-    # v6 is the artwork the author intends to submit. Its gaps are closed, so
-    # the gate runs the other way here: release must now succeed, and the
-    # deliberately broken copy must still fail. Both directions are required,
-    # because an amendment that switched a check off would also "pass".
+    # v6 and its geometry-only revision v6.1 are the artwork the author intends
+    # to submit. Their gaps are closed, so the gate runs the other way here:
+    # release must now succeed, and the deliberately broken copy must still
+    # fail. Both directions are required, because an amendment that switched a
+    # check off would also "pass".
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -148,6 +149,35 @@ jobs:
           else
             echo "negative control correctly rejected"
           fi
+        env:
+          PYTHONPATH: src
+      - name: v6.1 ledger
+        run: |
+          python -m sourcebound init \
+            --baseline fixtures/ailem2027/v6_1_reading.txt \
+            --source fixtures/ailem2027/handover_memo.txt \
+            --out /tmp/ledger_v61.json
+        env:
+          PYTHONPATH: src
+      - name: v6.1 must pass under the unchanged pack
+        run: |
+          python -m sourcebound lint \
+            --text fixtures/ailem2027/v6_1_reading.txt \
+            --ledger /tmp/ledger_v61.json \
+            --rules rules/ailem2027_v3.json \
+            --layout fixtures/ailem2027/layout_16x9_v6_1.json \
+            --placeholders fixtures/ailem2027/placeholders_v6_1.json \
+            --md lint_v61.md
+        env:
+          PYTHONPATH: src
+      - name: v6.1 release must be allowed
+        run: |
+          python -m sourcebound release \
+            --text fixtures/ailem2027/v6_1_reading.txt \
+            --ledger /tmp/ledger_v61.json \
+            --rules rules/ailem2027_v3.json \
+            --layout fixtures/ailem2027/layout_16x9_v6_1.json \
+            --placeholders fixtures/ailem2027/placeholders_v6_1.json
         env:
           PYTHONPATH: src
       - uses: actions/upload-artifact@v4
