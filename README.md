@@ -36,7 +36,7 @@ cd sourcebound
 pip install .                 # installs the `sourcebound` command
 sourcebound --help
 # or run from the checkout without installing:
-PYTHONPATH=src python3 -m unittest discover -s tests -t tests   # 107 tests
+PYTHONPATH=src python3 -m unittest discover -s tests -t tests   # full suite
 PYTHONPATH=src python3 -m sourcebound --help
 ```
 
@@ -71,6 +71,26 @@ The AILEM pack is one project's prohibitions, not a template to trust blindly. T
 
 A worked minimal example lives in [`fixtures/starter/`](fixtures/starter/README.md). Its "branch library pilot" is **synthetic**, written for the tests, and labelled as such — unlike the AILEM fixtures, which are the author's real materials.
 
+## The notebooks the poster points at
+
+[`notebooks/ailem2027/`](notebooks/ailem2027/README.md) holds three Wolfram Notebooks, the corpus they run on, a 90-minute lesson plan and a verification record. They are the artefact the poster's QR code resolves to, and they are public so a reader can run them rather than take the poster's word for it.
+
+| File | What a reader does with it |
+|---|---|
+| `Module1_Text_Feature_Extraction.nb` | Counts lexical density, deontic markers and qualifiers on a published legal excerpt |
+| `Module2_LLM_vs_Human_Annotation.nb` | Compares a summary against the source markers and lists what dropped out |
+| `Module3_Audit_Trail.nb` | Rebuilds the audit record and checks it against a fresh recomputation |
+| `gdpr_art5_excerpt.txt`, `closed_class_list.txt` | The 168-token excerpt and the word list, so the counts can be reproduced |
+| `lesson_plan_90min.md` | The classroom sequence the poster's timeline summarises |
+| `VERIFICATION.md` | What was executed, on which kernel, and what came back |
+| `build_notebooks.py` | Regenerates the three `.nb` files byte for byte |
+
+No Wolfram licence is needed to read them, and the free Wolfram Cloud plan runs them in a browser with computation-time and storage limits. Wolfram Player is free but only reads and prints — it does not evaluate. That distinction is on the poster because a reviewer asked for it.
+
+Two honesty notes are load-bearing here. Module 2 ships an **author-written example summary**, labelled as such in three places; it is not a recorded model output, and the notebook makes no model call. And the density figure is a **closed-class proxy**, not a validated part-of-speech count.
+
+The notebooks were fetched back from this repository's raw URLs, parsed with `ToExpression`, and every input cell was evaluated in Wolfram Language 15.0.1 on 24 December 2026. No cell failed. The hashes and returned values are in [`VERIFICATION.md`](notebooks/ailem2027/VERIFICATION.md).
+
 ## Family facade (auditkit)
 
 `python -m sourcebound.auditkit --root <dir-with-sibling-repos>` runs each present family
@@ -92,11 +112,24 @@ Repositories that are not installed are reported as `absent` and never counted. 
 
 Two rules are deliberately weakened in that pack, and the pack says so: `severity_overrides` demotes R12 (the delivered artwork really does use a fourth grey, `#4A4A4A`, for 29% of its text) and R01w (66 of 77 claims currently trace only to the poster, because the abstract PDF has not arrived). A linter that hid those two facts by tuning thresholds would be worse than no linter.
 
-### Versioned packs: v1 and v2 of the same poster
+### Versioned packs: v1, v2 and v3 of the same poster
 
 A pack is a snapshot of what a project forbade on one day. When the requirement moves, the pack has to move with it — and the move has to leave a mark. [`rules/ailem2027_v2.json`](rules/ailem2027_v2.json) is v1 plus an `amendments` array: five entries, each naming the rule, the old and new value, the reviewer comment that authorises it, and what would have to become true for it to be tightened again. Read a PASS from v2 together with its amendments, never instead of them.
 
 The v2 pack reports the revised artwork as PASS with 9 warnings. Four are font-floor deviations, and the pack deliberately does not hide them: the floors stay at the v1 values and A5 demotes the finding to a warning, so `33.0 / 14.6 / 9.9 / 7.1 pt` against `38 / 17 / 11 / 8.5 pt` is counted, reported and carried into the receipt. The same pack, pointed at a text with a banned quantifier, an unproven effect size, an unapproved citation and the evidence sentence deleted, returns 6 errors — the amendments changed wording and budgets, not the checks.
+
+[`rules/ailem2027_v3.json`](rules/ailem2027_v3.json) adds A6–A8 for the submission candidate. Two of the three are worth reading as method, not just as parameters:
+
+- **A7 sets `qr_slots` from 4 to 0, and that is not a relaxation.** The four slots were placeholders because none of the four links existed. Two are now real QR codes, the other two became a published URL and a contact address. R15's first check is untouched: a live URL inside a slot still declared a placeholder is an error.
+- **A8 is a tightening.** `required_strings` gains the notebook download path, so the poster now *fails* if the address a reader needs is removed, and `code_markers` gains `StringCases[` because that is the function the published code uses.
+
+A6 corrects the word-count scope: the reference block and the author line are not body prose, and the email pattern had stopped matching after the address was corrected. The cap stays at 650. Both scopes are reported in the amendment — v5 counts 712 under the old scope and 633 under the new one — so a scope change cannot be mistaken for editing. The candidate itself measures **644 words**, and reached that by deleting prose across three passes, not by moving the goalposts.
+
+The v3 pack reports the v6 artwork as **PASS, 0 errors, 10 warnings**, and `release` exits 0 because no declared gap remains. The tenth warning is new and unwelcome: measuring v6's own colours surfaced a fifth undeclared grey, `#263244`, carried by the audit-record block. It is reported rather than tuned out.
+
+The opposite direction is committed too. [`fixtures/ailem2027/v6_negative_control.txt`](fixtures/ailem2027/v6_negative_control.txt) is the same artwork with the notebook address replaced by "ask the author for the files", the evidence boundary and the statistics disclaimer deleted, an effect size and a proof claim written into the observation, a brand name put in the title and an extra citation slipped into the Columbia line. It returns **10 errors** — R01 ×3, R02 ×2, R02b, R03 ×3, R04. `tests/test_ailem_v3.py` runs both directions on every commit, so a future amendment cannot quietly switch a check off.
+
+One earlier draft was withdrawn and the pack records it. A draft amendment would have relabelled the code snippet "full notebook shared on request" while no public copy existed. An honest label was the wrong fix for a missing artefact; the artefact was published instead, and the original label became true again.
 
 A design note on **claim migration** — provenance when a claim moves from an abstract to a full text or a summary, including hedge loss and causal upgrade — is in [`docs/claim-migration.md`](docs/claim-migration.md). It is a proposal, not an implemented rule pack.
 
@@ -144,36 +177,46 @@ A checklist on **training-run, numerics and evaluation provenance** — which da
 ## Honest limits
 
 - Token comparison is lexical. Reordering a clause or swapping a synonym pair for another is caught; a paraphrase that keeps every word is not a thing.
-- Word budgets are heuristic: `body_exclude_patterns` removes headers, footers, captions and `In[n]` labels before counting, and the pattern list is visible in the pack.
+- Word budgets are heuristic: `body_exclude_patterns` removes headers, footers, captions and `In[n]` labels before counting, and the pattern list is visible in the pack. A6 records one consequence: excluding `^Jin Xi` also excludes any body paragraph starting with those two words.
 - `measure` does not detect figures, tables or decorations; it reports page size, font histogram, colour usage and whitespace, and leaves the rest to the author on purpose.
 - The rule pack encodes one project's prohibitions. It is not a general style checker, and it should not be copied into another project without rewriting the parameters.
 - `R05` keys its citation allowlist by **year**. Approving one 2021 reference therefore approves any other 2021 reference; the pack records the three exact references in `amendments` so the check can be finished by eye.
+- The notebooks were executed on one kernel build. Long-stable functions only, but a different build — including the free cloud plan — is not covered by that run.
 - Nothing here verifies that a claim is *true*, only that it is locatable and permitted. That distinction is the point.
 
 ## Layout
 
 ```
 src/sourcebound/    textutil · ledger · linter · rules_builtin · placeholder · dual · measure · receipt · numeric · cli · auditkit
-rules/              ailem2027.json + ailem2027_v2.json (one project's prohibitions, as data, with an amendment log) · starter.json (neutral starting pack)
+rules/              ailem2027.json + ailem2027_v2.json + ailem2027_v3.json (one project's prohibitions, as data, with an amendment log) · starter.json (neutral starting pack)
 schemas/            ledger · rules · layout JSON Schema drafts
-fixtures/ailem2027/ approved artwork text, memo, layout specs, placeholder registry (the ledger is built, not committed)
+notebooks/ailem2027/ three runnable .nb files, the published corpus, the 90-minute lesson plan, the verification record, the deterministic generator
+fixtures/ailem2027/ approved artwork text (v1, v2, v6), the v6 negative control, memo, layout specs, placeholder registries (the ledger is built, not committed)
 fixtures/starter/   synthetic minimal example for adopting the tool on a new project
 examples/           lint reports and the dual-layout result, regenerated by the commands above
 skills/sourcebound/ SKILL.md, agentskills.io format
-tests/              107 tests: true negatives on the real artwork, true positives on injected violations
+tests/              true negatives on the real artwork, true positives on injected violations; test_ailem_v3.py covers the submission candidate and the published notebooks
 ```
 
 ## Licence
 
-MIT. The AILEM fixtures are the author's own conference materials and are included so the checks can be reproduced; the starter fixtures are synthetic and labelled as such.
+MIT. The AILEM fixtures are the author's own conference materials and are included so the checks can be reproduced; the starter fixtures are synthetic and labelled as such. The GDPR excerpt in `notebooks/ailem2027/` is quoted from the published regulation text at [gdpr-info.eu](https://gdpr-info.eu/art-5-gdpr/).
 
 ## Citing this software
 
-To point at the exact archived version:
+The working tree is **v0.2.2**. The archive is not: Zenodo still holds **v0.2.0**, because no tag or release has been created for 0.2.1 or 0.2.2. Cite the version you actually used, and do not attach the archived DOI to a later tree.
+
+To point at the exact archived snapshot:
 
 > Jin, Xi. *sourcebound v0.2.0*. Zenodo, 7 December 2026.
 > <https://doi.org/10.5281/zenodo.24911930>
 
+To point at the current tree:
+
+> Jin, Xi. *sourcebound v0.2.2*. GitHub, 24 December 2026.
+> <https://github.com/momenhanyhisin-cloud/sourcebound>
+
 The concept DOI <https://doi.org/10.5281/zenodo.24911929> always resolves to the newest
-release. The archived snapshot is the source zip of tag `v0.2.0`, pinned by SHA-256 on the
-Zenodo record page.
+*archived* release, which is currently v0.2.0. The archived snapshot is the source zip of tag
+`v0.2.0`, pinned by SHA-256 on the Zenodo record page. `CITATION.cff` carries both DOIs as
+identifiers with that caveat rather than claiming the archive matches this version.
