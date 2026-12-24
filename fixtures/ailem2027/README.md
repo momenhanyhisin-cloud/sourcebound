@@ -46,3 +46,37 @@ PYTHONPATH=src python3 -m sourcebound lint \
 ```
 
 Expected: PASS with 9 warnings — 4 font-floor deviations (A5), 4 undeclared greys (R12), 1 traceability gap (R01w). The v1 files stay exactly as they were: the v1 pack must keep failing on v1's own terms, otherwise the two versions stop being comparable.
+
+### The submission candidate (v6, 2026-12-24)
+
+`v6_reading.txt`, `layout_16x9_v6.json` and `placeholders_v6.json` describe the artwork the author intends to submit. It runs against `rules/ailem2027_v3.json`.
+
+```bash
+PYTHONPATH=src python3 -m sourcebound init \
+  --baseline fixtures/ailem2027/v6_reading.txt \
+  --source fixtures/ailem2027/handover_memo.txt --out /tmp/ledger_v6.json
+
+PYTHONPATH=src python3 -m sourcebound lint \
+  --text fixtures/ailem2027/v6_reading.txt --ledger /tmp/ledger_v6.json \
+  --rules rules/ailem2027_v3.json \
+  --layout fixtures/ailem2027/layout_16x9_v6.json \
+  --placeholders fixtures/ailem2027/placeholders_v6.json
+
+PYTHONPATH=src python3 -m sourcebound release \
+  --text fixtures/ailem2027/v6_reading.txt --ledger /tmp/ledger_v6.json \
+  --rules rules/ailem2027_v3.json \
+  --layout fixtures/ailem2027/layout_16x9_v6.json \
+  --placeholders fixtures/ailem2027/placeholders_v6.json
+```
+
+Expected: **PASS, 0 errors, 10 warnings**, and `RELEASE OK` with exit code 0. The warnings are 4 font floors (A5), 5 undeclared greys (R12) and 1 traceability gap (R01w). The fifth grey, `#263244`, is new in v6: it comes from the audit-record block and was found by measuring v6's own PDF rather than reusing v2's palette report.
+
+Three things changed in the artwork itself, and each is visible in the fixtures:
+
+- **The placeholder registry is empty.** v2 declared four QR slots because none of the four links existed. Two are now real QR codes — to the repository and to [`notebooks/ailem2027/`](../../notebooks/ailem2027/README.md) — and the other two became a published URL and a contact address. Both codes were decoded back to their target URLs before delivery.
+- **There is no poster-number blank.** The review form carries `Abstract ID 12`, which identifies the abstract, not the poster; the committee has issued no poster number. The blank was deleted rather than filled, and the header prints the abstract ID only.
+- **The corpus figures were recomputed.** The excerpt, the closed-class list and the code are published in `notebooks/ailem2027/`, so the numbers on the poster are now reproducible: 168 tokens, 77 lexical candidates, density proxy 0.458, 2.381 deontic markers and 1.786 qualifiers per 100 words. Earlier versions quoted figures from a corpus that was never published; those figures could not be checked and were replaced.
+
+`v6_negative_control.txt` is the same text deliberately broken: notebook address removed, both evidence sentences deleted, an effect size and a proof claim added, a brand name in the title, an extra citation in the Columbia line. It must keep returning **10 errors** (R01 ×3, R02 ×2, R02b, R03 ×3, R04). If it ever passes, an amendment has switched a check off.
+
+The v1 and v2 files are untouched. Each version must keep being judged on its own terms.
