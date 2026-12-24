@@ -49,7 +49,7 @@ Expected: PASS with 9 warnings — 4 font-floor deviations (A5), 4 undeclared gr
 
 ### The submission candidate (v6, 2026-12-24)
 
-`v6_reading.txt`, `layout_16x9_v6.json` and `placeholders_v6.json` describe the artwork the author intends to submit. It runs against `rules/ailem2027_v3.json`.
+`v6_reading.txt`, `layout_16x9_v6.json` and `placeholders_v6.json` describe the artwork as first brought to PASS, and run against `rules/ailem2027_v3.json`. The copy actually being submitted is **v6.1**, described at the foot of this file: a geometry-only revision under the same pack.
 
 ```bash
 PYTHONPATH=src python3 -m sourcebound init \
@@ -80,3 +80,45 @@ Three things changed in the artwork itself, and each is visible in the fixtures:
 `v6_negative_control.txt` is the same text deliberately broken: notebook address removed, both evidence sentences deleted, an effect size and a proof claim added, a brand name in the title, an extra citation in the Columbia line. It must keep returning **10 errors** (R01 ×3, R02 ×2, R02b, R03 ×3, R04). If it ever passes, an amendment has switched a check off.
 
 The v1 and v2 files are untouched. Each version must keep being judged on its own terms.
+
+## v6.1 — the submission candidate
+
+`v6_1_reading.txt`, `layout_16x9_v6_1.json` and `placeholders_v6_1.json`. Same pack, `rules/ailem2027_v3.json`; no amendment was needed because no rule-relevant property moved.
+
+```bash
+PYTHONPATH=src python3 -m sourcebound init \
+  --baseline fixtures/ailem2027/v6_1_reading.txt \
+  --source fixtures/ailem2027/handover_memo.txt --out /tmp/ledger_v61.json
+
+PYTHONPATH=src python3 -m sourcebound lint \
+  --text fixtures/ailem2027/v6_1_reading.txt --ledger /tmp/ledger_v61.json \
+  --rules rules/ailem2027_v3.json \
+  --layout fixtures/ailem2027/layout_16x9_v6_1.json \
+  --placeholders fixtures/ailem2027/placeholders_v6_1.json
+
+PYTHONPATH=src python3 -m sourcebound release \
+  --text fixtures/ailem2027/v6_1_reading.txt --ledger /tmp/ledger_v61.json \
+  --rules rules/ailem2027_v3.json \
+  --layout fixtures/ailem2027/layout_16x9_v6_1.json \
+  --placeholders fixtures/ailem2027/placeholders_v6_1.json
+```
+
+Expected: **PASS, 0 errors, 10 warnings**, `RELEASE OK`, exit code 0 — the same result as v6, which is the point.
+
+What changed is the geometry. v6's middle column carried two cards against three in the outer columns, so its last card ended 53.8 mm above the left column's and the page read as lopsided. Card bottoms measured from the two delivered PDFs:
+
+| column | v6 bottom | v6.1 bottom |
+|---|---|---|
+| left | 255.5 mm | 255.5 mm |
+| middle | 201.7 mm | 255.2 mm |
+| right | 243.3 mm | 255.2 mm |
+
+The slack went into the Fig. 2 bar chart (12 mm → 44 mm) and the Table 1 cell padding, with smaller openings in the right column's audit record, QR images, timeline and step spacing. Nothing was moved between columns: the reading order `In[1]` … `In[8]` is preserved, because a balanced page that scrambles the argument is not an improvement.
+
+Three checks make "geometry only" verifiable rather than a claim:
+
+- `font_sizes_pt` and `colours_by_usage` in the v6.1 layout are identical to v6's, entry for entry.
+- The reading-order text differs in exactly one line, the HTML `<title>`. Nothing printed on the poster changed, and the body count is still 644.
+- `whitespace_ratio` moves 0.768 → 0.740, still above the pack's 0.25 floor.
+
+`column_balance` in the layout fixture records both versions' card bottoms so the comparison can be re-read without re-rendering either PDF. `tests/test_ailem_v3.py::GeometryOnlyRevisionTests` asserts all of the above on every commit.
