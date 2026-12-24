@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the archived version below."
+message: "If you use this software, please cite the version you actually used. The Zenodo archive currently holds v0.2.0, not the version named below; see the identifiers."
 type: software
 title: "sourcebound"
 abstract: "Audit tooling for language-technology evaluation. It binds each sentence of a deliverable to a span in an approved source and fails the build when a sentence cannot be located there, or breaks a prohibition the project has written down."
@@ -8,12 +8,18 @@ authors:
     given-names: Xi
     orcid: "https://orcid.org/0009-0003-2131-501X"
     affiliation: "Zhengzhou University"
-version: 0.2.1
-date-released: "2026-12-23"
+version: 0.2.2
+date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/momenhanyhisin-cloud/sourcebound"
-doi: "10.5281/zenodo.24911930"
-url: "https://doi.org/10.5281/zenodo.24911930"
+url: "https://github.com/momenhanyhisin-cloud/sourcebound"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24911929"
+    description: "Concept DOI. Always resolves to the newest archived release, which is v0.2.0. It does not resolve to the version named above."
+  - type: doi
+    value: "10.5281/zenodo.24911930"
+    description: "Version DOI of the archived v0.2.0 snapshot (7 December 2026). Not the DOI of this version: 0.2.1 and 0.2.2 have not been deposited."
 keywords:
   - provenance
   - reproducibility
