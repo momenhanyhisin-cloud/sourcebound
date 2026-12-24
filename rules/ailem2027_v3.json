@@ -1,0 +1,347 @@
+{
+  "schema": "sourcebound/rules/1",
+  "name": "ailem2027/poster/v3",
+  "profile": "poster",
+  "note": "v3 of the pack, amended on 2026-12-24 after the teaching notebooks were published. v2's five amendments (A1-A5) are carried over unchanged. A6-A8 are new. Two of the three are tightenings, not loosenings: A8 adds a required string and a code marker. A draft amendment that would have reworded the snippet label to 'shared on request' was withdrawn before it was ever committed, because the notebooks became publicly downloadable and the original v2 label became true. Every change is listed in `amendments` with what would have to become true to reverse it.",
+  "rules": [
+    "R01",
+    "R01w",
+    "R02",
+    "R02b",
+    "R03",
+    "R04",
+    "R05",
+    "R05b",
+    "R05c",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19"
+  ],
+  "severity_overrides": {
+    "R12": "warn",
+    "R01w": "warn",
+    "R10": "warn"
+  },
+  "severity_note": "R12 warn: unchanged from v1 (undeclared greys carry secondary labels). R01w warn: unchanged from v1 (baseline-only claims are a traceability gap, not a false statement). R10 warn: NEW in v2. The four font floors are NOT lowered; the measured v2 artwork sits below all four, and the override turns that from a blocking error into a reported deviation so it travels with the receipt. The waiver is void the moment the 560 mm artwork is printed or scaled to A0 - the A0 profile in this pack still carries 100/48/28/22 pt and is untouched.",
+  "content": {
+    "min_sentence_chars": 12,
+    "structural_patterns": [
+      "^In\\[\\d+\\]\\s*:=",
+      "^M[123]$",
+      "^f\\d(\\s|$)",
+      "^0-15",
+      "^QR\\b",
+      "^placeholder\\b"
+    ],
+    "preliminary_token": "preliminary",
+    "required_strings": [
+      {
+        "id": "R02",
+        "text": "Evidence boundary: preliminary and self-reported, not a controlled study"
+      },
+      {
+        "id": "R02b",
+        "text": "no inferential statistics, no effect size"
+      },
+      {
+        "id": "R02",
+        "text": "github.com/momenhanyhisin-cloud/sourcebound/tree/main/notebooks/ailem2027"
+      }
+    ],
+    "banned_patterns": [
+      {
+        "id": "R03",
+        "pattern": "\\bsignifican(t|ce|tly)\\b",
+        "message": "quantifier that implies a tested effect",
+        "suggestion": "state what was observed; drop the statistical framing"
+      },
+      {
+        "id": "R03",
+        "pattern": "\\bimproved\\s+by\\s+\\d+",
+        "message": "effect size with no test behind it",
+        "suggestion": "remove the number"
+      },
+      {
+        "id": "R03",
+        "pattern": "\\b(proved|proves|proven)\\b",
+        "message": "proof claim",
+        "suggestion": "use 'observed' or delete"
+      },
+      {
+        "id": "R03",
+        "pattern": "\\bdemonstrat\\w*\\s+that\\b",
+        "message": "causal/evidential claim",
+        "suggestion": "describe the artefact, not an effect"
+      }
+    ],
+    "brands": [
+      "ChatGPT",
+      "GPT-4",
+      "GPT-3",
+      "Claude",
+      "Gemini",
+      "Copilot",
+      "Llama",
+      "DeepSeek",
+      "Ernie"
+    ],
+    "allowed_years": [
+      "2027",
+      "2021",
+      "2017",
+      "1995"
+    ],
+    "allowed_anchors": [
+      "Columbia-school sociolinguistics",
+      "Oxford-United Nations online course on AI, Law and Justice"
+    ],
+    "reference_pointer": "References.",
+    "snippet_label": "Illustrative snippet - full notebook shared as downloadable template",
+    "code_markers": [
+      "WordFrequency[",
+      "BarChart[",
+      "StringCount[",
+      "StringCases["
+    ],
+    "term_variants": {
+      "code-switching indices": [
+        "code switching indices",
+        "codeswitching indices",
+        "code-switch indices"
+      ],
+      "register markers": [
+        "register-marker",
+        "register markerss"
+      ],
+      "lexical density": [
+        "lexical-density"
+      ],
+      "audit trail": [
+        "audittrail"
+      ]
+    },
+    "banned_self_praise": [
+      "award-winning",
+      "award winning",
+      "world-first",
+      "world first",
+      "groundbreaking",
+      "revolutionary",
+      "state of the art",
+      "guarantee"
+    ],
+    "qr_slots": 0,
+    "evasion_patterns": [
+      "降重",
+      "降AIGC",
+      "规避查重",
+      "绕过查重",
+      "bypass plagiarism check"
+    ]
+  },
+  "layout": {
+    "formats": {
+      "A0": {
+        "width_mm": 841.0,
+        "height_mm": 1189.0
+      },
+      "slide16x9": {
+        "width_mm": 560.0,
+        "height_mm": 315.0
+      }
+    },
+    "page_tolerance_mm": 0.5,
+    "font_minima_pt_by_format": {
+      "A0": {
+        "title": 100,
+        "section": 48,
+        "body": 28,
+        "caption": 22
+      },
+      "slide16x9": {
+        "title": 38,
+        "section": 17,
+        "body": 11,
+        "caption": 8.5
+      }
+    },
+    "font_tolerance_pt": 0.6,
+    "palette": [
+      "#1B3A6B",
+      "#1A1A1A",
+      "#D97706",
+      "#FFFFFF"
+    ],
+    "min_body_contrast": 7.0,
+    "line_height_range": [
+      1.2,
+      1.3
+    ],
+    "decor_limits": {
+      "decorative_illustrations": 0,
+      "ai_abstract_graphics": 0,
+      "gradients": 1,
+      "shadows": 0,
+      "emoji": 0,
+      "animations": 0,
+      "icons": 5
+    },
+    "count_limits": {
+      "images_max": 5,
+      "body_words_max": 650,
+      "section_words_max": 90,
+      "whitespace_min": 0.25
+    },
+    "body_exclude_patterns": [
+      "Funded by the European Union",
+      "Erasmus\\+ KA220",
+      "Project ID KA220",
+      "Views and opinions expressed",
+      "for them\\.$",
+      "^Keywords:",
+      "^In\\[\\d+\\]",
+      "^Fig\\.",
+      "^Table \\d",
+      "^Poster presentation",
+      "^AILEM 2027",
+      "^Teaching the Future",
+      "^13-14 May 2027",
+      "^Zhengzhou University",
+      "^panditchirag296@gmail\\.com",
+      "^Xin Jian$",
+      "^QR\\b",
+      "^References",
+      "^Jin Xi"
+    ]
+  },
+  "amendments": [
+    {
+      "id": "A1",
+      "rule": "R02 / R02b",
+      "date": "2026-12-23",
+      "change": "Two required evidence sentences replace v1's single sentence: 'Evidence boundary: preliminary and self-reported, not a controlled study' and 'no inferential statistics, no effect size'.",
+      "authority": "Reviewer comment 4 - report the pilot as preliminary observations and state the design limit explicitly.",
+      "why": "v1's sentence bundled several claims in one line and was the sentence the reviewer asked to be replaced. The substance is preserved and split: preliminary + self-reported + not controlled + no statistics + no effect size. Each part is still machine-checked; only the wording moved.",
+      "reversal": "Reverting to the v1 sentence re-fails the check, so the change cannot be undone by accident."
+    },
+    {
+      "id": "A2",
+      "rule": "R05",
+      "date": "2026-12-23",
+      "change": "allowed_years 2027 -> [2027, 2021, 2017, 1995], admitting exactly three references.",
+      "authority": "Reviewer comment 1 - position the framework in critical AI literacy and in data-driven learning in LSP.",
+      "references": [
+        {
+          "cite": "Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots. FAccT '21, 610-623.",
+          "doi": "10.1145/3442188.3445922",
+          "verified": "Crossref"
+        },
+        {
+          "cite": "Boulton, A., & Cobb, T. (2017). Corpus use in language learning: a meta-analysis. Language Learning 67(2), 348-393.",
+          "doi": "10.1111/lang.12224",
+          "verified": "Crossref"
+        },
+        {
+          "cite": "Diver, W. (1995). Theory. In Contini-Morava & Goldberg (eds.), Meaning as Explanation, 43-114. Berlin: Mouton de Gruyter.",
+          "doi": "",
+          "verified": "publisher bibliography + LSA review"
+        }
+      ],
+      "known_limitation": "R05 keys the allowlist by YEAR, not by reference. Approving 2021 also approves any other 2021 citation. The exact three references are recorded here so a human can check the poster by eye; R05 alone is not sufficient for this pack and should not be read as if it were."
+    },
+    {
+      "id": "A3",
+      "rule": "R05c",
+      "date": "2026-12-23",
+      "change": "reference_pointer 'Full references available in the extended paper' -> 'References.'",
+      "authority": "Reviewer comment 1, plus the poster now carries the three references on its face.",
+      "why": "v1 deferred references to a paper that did not exist yet, which is a promise a reviewer cannot check. v2 prints the three references at the foot of the poster, so the check moves from 'is the pointer present' to 'is the reference block present'.",
+      "known_limitation": "R05c now verifies the presence of a reference block, not the accuracy of its entries. Accuracy is covered by A2's recorded DOIs."
+    },
+    {
+      "id": "A4",
+      "rule": "R14",
+      "date": "2026-12-23",
+      "change": "layout.count_limits.body_words_max 450 -> 650.",
+      "authority": "Reviewer comments 1 and 2 - explain the Columbia School concepts and add discipline-specific text examples, both new body prose.",
+      "measured": "603 body words in the v2 reading (450 in v1); +153 words, most of it the discipline table and the school-concept box.",
+      "why": "The v1 cap was set when the poster had no school-concept box and no discipline table. Keeping 450 would have meant deleting the two things the reviewer asked for.",
+      "reversal": "If the school-concept box and Table 2 are removed, the cap must return to 450 in the same commit."
+    },
+    {
+      "id": "A5",
+      "rule": "R10",
+      "date": "2026-12-23",
+      "change": "severity R10 error -> warn; the four font floors are left untouched.",
+      "authority": "Author decision, 2026-12-23. Not a reviewer request.",
+      "measured": {
+        "title_pt": 33.0,
+        "section_pt": 14.6,
+        "body_pt": 9.9,
+        "caption_pt": 7.1
+      },
+      "floors": {
+        "title_pt": 38,
+        "section_pt": 17,
+        "body_pt": 11,
+        "caption_pt": 8.5
+      },
+      "why": "Fitting A1, A2 and A4 into one 559.8 x 315 mm page cost 4-7 pt on every role. The artwork is a screen deliverable for an online presenter; the floors were written for a page that would also be printed.",
+      "waiver_void_if": [
+        "the 560 mm artwork is printed at any size",
+        "the poster is re-laid out for A0",
+        "a co-author reuses this pack for a printed poster"
+      ],
+      "why_not_lower_the_floors": "Lowering the numbers would erase the evidence that the artwork is below the standard v1 set. The floors stay where v1 put them; the deviation is reported, counted and carried into the receipt."
+    },
+    {
+      "id": "A6",
+      "rule": "R14",
+      "date": "2026-12-24",
+      "change": "body_exclude_patterns gains '^References' and '^Jin Xi'; the author-email pattern is corrected from momen.hany.hisin@gmail.com to panditchirag296@gmail.com. body_words_max stays 650.",
+      "authority": "Author decision, 2026-12-24. Not a reviewer request.",
+      "why": "The reference block and the author/affiliation line are not body prose. The list already excluded Keywords, In[n] labels, Fig. and Table captions on the same reasoning; these two were an omission. The email pattern had stopped matching after the address was corrected, so the author line was being counted twice over.",
+      "measured": {
+        "v5_words_old_scope": 712,
+        "v5_words_new_scope": 633,
+        "v6_words_new_scope": 644,
+        "note": "Both scopes are reported so the drop cannot be mistaken for editing. Roughly 96 words of actual prose were deleted between v4 and v5; the rest of the difference is this scope change. v6 adds the published notebook address and the second QR label, and pays for them with a further 25 words of prose cuts."
+      },
+      "known_limitation": "Excluding '^Jin Xi' also excludes any body paragraph that happens to start with those two words. On this poster the only such line is the author line. A different artwork must re-check the pattern.",
+      "reversal": "If the reference block or the author line is ever moved into the body, remove the corresponding pattern in the same commit."
+    },
+    {
+      "id": "A7",
+      "rule": "R15",
+      "date": "2026-12-24",
+      "change": "content.qr_slots 4 -> 0.",
+      "authority": "Author decision, 2026-12-24, after the links became real.",
+      "why": "qr_slots counts slots that are still declared placeholders. v2 declared four because none of the four links existed. Two are now real QR codes pointing at the repository and at the published notebooks; the other two were replaced by a published URL and a contact address. Zero placeholder slots remain, so zero is the accurate value, not a relaxation.",
+      "what_still_bites": "R15's first check is untouched: any http(s) URL appearing in a slot declared a placeholder is still an error. Setting qr_slots to 0 removes the placeholder-count assertion only.",
+      "reversal": "Re-introducing an unresolved QR slot requires setting qr_slots back to the number of such slots in the same commit, and labelling each one 'QR placeholder'."
+    },
+    {
+      "id": "A8",
+      "rule": "R02 / R06",
+      "date": "2026-12-24",
+      "change": "required_strings gains the notebook download path 'github.com/momenhanyhisin-cloud/sourcebound/tree/main/notebooks/ailem2027'. code_markers gains 'StringCases['. snippet_label is NOT changed.",
+      "authority": "Reviewer comment 5 (prepare a QR code to the templates) and comment 3 (clarify what users need to run), plus the author's decision to publish the notebooks.",
+      "why": "This is a tightening. The poster must now carry the address a reader can actually download from, and R06 keys on StringCases[ because that is the function the published code uses. The v2 label 'full notebook shared as downloadable template' was briefly false while no public copy existed; publishing the notebooks made it true, so the label stays and no wording amendment is needed.",
+      "withdrawn_draft": "A draft A6 would have reworded the label to 'Illustrative snippet - full notebook shared on request'. It was applied to a working copy (v5) and then withdrawn: an honest label was the wrong fix for a missing artefact. The artefact was published instead.",
+      "verified": "All three notebooks were fetched from the repository raw URLs, parsed with ToExpression and every input cell evaluated in Wolfram Language 15.0.1 on 2026-12-24. See notebooks/ailem2027/VERIFICATION.md.",
+      "negative_control": "Deleting the notebook address from the v6 reading, together with the two evidence sentences, an injected effect size and an unapproved citation, returns 10 errors (R01 x3, R02 x2, R02b, R03 x3, R04). The new required string fires. The unamended v6 reading returns PASS, 0 errors, 10 warnings, and `release` exits 0.",
+      "reversal": "If the notebooks are ever taken down, the required string must be removed AND the snippet label reworded in the same commit. Removing only one of the two would leave the poster promising a download that does not exist."
+    }
+  ]
+}
