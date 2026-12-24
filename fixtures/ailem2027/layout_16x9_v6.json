@@ -1,0 +1,261 @@
+{
+  "schema": "sourcebound/layout/1",
+  "format": "slide16x9",
+  "artifact": "AILEM2027_Poster_JinXi_16x9_v6_20261224.pdf",
+  "page": {
+    "format": "slide16x9",
+    "width_mm": 559.8,
+    "height_mm": 315.0,
+    "pages": 1
+  },
+  "fonts": [
+    {
+      "role": "title",
+      "pt": 33.0,
+      "note": "measured: 119 chars at the top of the page"
+    },
+    {
+      "role": "section",
+      "pt": 14.6,
+      "note": "measured: largest heading size below the title, 195 chars"
+    },
+    {
+      "role": "body",
+      "pt": 9.9,
+      "note": "measured: 2077 chars, the dominant size"
+    },
+    {
+      "role": "caption",
+      "pt": 7.1,
+      "note": "measured: 681 chars, smallest size carrying sentences"
+    }
+  ],
+  "colours": {
+    "text": "#333333",
+    "background": "#FFFFFF",
+    "accent": "#D97706",
+    "heading": "#1B3A6B"
+  },
+  "line_height": 1.25,
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "spectrum",
+      "status": "schematic"
+    },
+    {
+      "id": "fig2",
+      "kind": "feature-output",
+      "status": "schematic"
+    },
+    {
+      "id": "fig3",
+      "kind": "audit-chain",
+      "status": "schematic"
+    },
+    {
+      "id": "fig4",
+      "kind": "timeline",
+      "status": "schematic"
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "kind": "comparison"
+    },
+    {
+      "id": "table2",
+      "kind": "lsp-instantiation"
+    }
+  ],
+  "qr_codes": [
+    {
+      "id": "qr-repo",
+      "target": "https://github.com/momenhanyhisin-cloud/sourcebound",
+      "status": "live",
+      "decoded_with": "BarcodeRecognize, Wolfram Language 15.0.1, 2026-12-24"
+    },
+    {
+      "id": "qr-notebooks",
+      "target": "https://github.com/momenhanyhisin-cloud/sourcebound/tree/main/notebooks/ailem2027",
+      "status": "live",
+      "decoded_with": "BarcodeRecognize, Wolfram Language 15.0.1, 2026-12-24"
+    }
+  ],
+  "decor": {
+    "decorative_illustrations": 0,
+    "ai_abstract_graphics": 0,
+    "gradients": 1,
+    "shadows": 0,
+    "emoji": 0,
+    "animations": 0,
+    "icons": 4
+  },
+  "whitespace_ratio": 0.768,
+  "provenance": "page, font-size histogram, colour usage and whitespace measured from the delivered v6 PDF with `sourcebound measure` on 2026-12-24; the four font roles are a declared reading of that histogram, not an automatic classification. Figures, tables and decor declared by hand. The two QR codes are listed separately from figures because they are links, not illustrations - the same treatment v2 gave its four placeholder slots. Both were decoded back to their target URLs before delivery.",
+  "colours_by_usage": [
+    {
+      "colour": "#1A1A1A",
+      "share": 0.368
+    },
+    {
+      "colour": "#555555",
+      "share": 0.199
+    },
+    {
+      "colour": "#1B3A6B",
+      "share": 0.121
+    },
+    {
+      "colour": "#333333",
+      "share": 0.111
+    },
+    {
+      "colour": "#444444",
+      "share": 0.101
+    },
+    {
+      "colour": "#D97706",
+      "share": 0.037
+    },
+    {
+      "colour": "#FFFFFF",
+      "share": 0.035
+    },
+    {
+      "colour": "#263244",
+      "share": 0.027
+    },
+    {
+      "colour": "#888888",
+      "share": 0.001
+    }
+  ],
+  "font_sizes_pt": [
+    {
+      "pt": 33.0,
+      "chars": 119
+    },
+    {
+      "pt": 26.0,
+      "chars": 2
+    },
+    {
+      "pt": 14.6,
+      "chars": 195
+    },
+    {
+      "pt": 12.5,
+      "chars": 50
+    },
+    {
+      "pt": 12.0,
+      "chars": 131
+    },
+    {
+      "pt": 11.4,
+      "chars": 6
+    },
+    {
+      "pt": 11.0,
+      "chars": 7
+    },
+    {
+      "pt": 10.6,
+      "chars": 105
+    },
+    {
+      "pt": 10.5,
+      "chars": 45
+    },
+    {
+      "pt": 10.0,
+      "chars": 25
+    },
+    {
+      "pt": 9.9,
+      "chars": 2077
+    },
+    {
+      "pt": 9.6,
+      "chars": 116
+    },
+    {
+      "pt": 9.2,
+      "chars": 165
+    },
+    {
+      "pt": 9.0,
+      "chars": 148
+    },
+    {
+      "pt": 8.8,
+      "chars": 386
+    },
+    {
+      "pt": 8.6,
+      "chars": 212
+    },
+    {
+      "pt": 8.5,
+      "chars": 125
+    },
+    {
+      "pt": 8.4,
+      "chars": 36
+    },
+    {
+      "pt": 8.3,
+      "chars": 195
+    },
+    {
+      "pt": 8.2,
+      "chars": 158
+    },
+    {
+      "pt": 8.1,
+      "chars": 61
+    },
+    {
+      "pt": 8.0,
+      "chars": 296
+    },
+    {
+      "pt": 7.9,
+      "chars": 413
+    },
+    {
+      "pt": 7.8,
+      "chars": 67
+    },
+    {
+      "pt": 7.6,
+      "chars": 31
+    },
+    {
+      "pt": 7.5,
+      "chars": 35
+    },
+    {
+      "pt": 7.4,
+      "chars": 68
+    },
+    {
+      "pt": 7.3,
+      "chars": 96
+    },
+    {
+      "pt": 7.2,
+      "chars": 185
+    },
+    {
+      "pt": 7.1,
+      "chars": 681
+    },
+    {
+      "pt": 6.4,
+      "chars": 6
+    }
+  ]
+}
