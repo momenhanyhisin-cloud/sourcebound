@@ -180,6 +180,8 @@ A note on **basis, isomorphism and translation-errata provenance** — why the s
 
 A note on **generalization bounds and claim provenance** — why a bound must travel with its theorem, assumptions (i.i.d. sampling, bounded loss, fixed hypothesis class), direction and constants, and why the Chinese edition's 74 pages of translator notes must be tagged separately — is in [`docs/generalization-bounds-and-claim-provenance.md`](docs/generalization-bounds-and-claim-provenance.md). It proposes S-GB1–S-GB4 and changes no rule or test.
 
+A checklist on **learning-theory provenance and assumption ledgers** — what a theorem-derived number must carry besides the number (theorem and page, assumptions, direction and constants, post-selection history), with worked confusions between approximation, optimization, generalization and robustness — is in [`docs/learning-theory-provenance-and-assumption-ledgers.md`](docs/learning-theory-provenance-and-assumption-ledgers.md). It proposes S-LT1–S-LT4 and changes no rule or test.
+
 ## Honest limits
 
 - Token comparison is lexical. Reordering a clause or swapping a synonym pair for another is caught; a paraphrase that keeps every word is not a thing.
