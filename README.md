@@ -176,6 +176,8 @@ A design note on **sampling and model-run provenance** — what a stochastic or 
 
 A checklist on **training-run, numerics and evaluation provenance** — which data, seed, checkpoint state, precision, memory-saving path and evaluation mode must travel with a model number, and why a reward model or offline log is not an independent evaluation — is in [`docs/training-numerics-and-evaluation-provenance.md`](docs/training-numerics-and-evaluation-provenance.md). It proposes S-TR1–S-TR6 and changes no rule or test.
 
+A note on **basis, isomorphism and translation-errata provenance** — why the same Lie algebra has different Chevalley structure-constant tables, why a Chevalley group depends on its field and lattice, and why translator corrections in a Chinese edition must be tagged separately from the author's text — is in [`docs/basis-isomorphism-and-errata-provenance.md`](docs/basis-isomorphism-and-errata-provenance.md). It proposes S-BI1–S-BI4 and changes no rule or test.
+
 ## Honest limits
 
 - Token comparison is lexical. Reordering a clause or swapping a synonym pair for another is caught; a paraphrase that keeps every word is not a thing.
