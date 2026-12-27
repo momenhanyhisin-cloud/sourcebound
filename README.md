@@ -178,6 +178,8 @@ A checklist on **training-run, numerics and evaluation provenance** — which da
 
 A note on **basis, isomorphism and translation-errata provenance** — why the same Lie algebra has different Chevalley structure-constant tables, why a Chevalley group depends on its field and lattice, and why translator corrections in a Chinese edition must be tagged separately from the author's text — is in [`docs/basis-isomorphism-and-errata-provenance.md`](docs/basis-isomorphism-and-errata-provenance.md). It proposes S-BI1–S-BI4 and changes no rule or test.
 
+A note on **generalization bounds and claim provenance** — why a bound must travel with its theorem, assumptions (i.i.d. sampling, bounded loss, fixed hypothesis class), direction and constants, and why the Chinese edition's 74 pages of translator notes must be tagged separately — is in [`docs/generalization-bounds-and-claim-provenance.md`](docs/generalization-bounds-and-claim-provenance.md). It proposes S-GB1–S-GB4 and changes no rule or test.
+
 ## Honest limits
 
 - Token comparison is lexical. Reordering a clause or swapping a synonym pair for another is caught; a paraphrase that keeps every word is not a thing.
